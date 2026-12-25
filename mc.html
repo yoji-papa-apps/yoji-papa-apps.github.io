@@ -50,13 +50,17 @@ td small{display:block;font-size:13px;line-height:1.4;color:#41534a}td b{font-si
 .key .k1{height:4px;vertical-align:4px;background:var(--board)}.key .k2{background:#b9d8c9}.ch.mc{display:block;overflow:hidden}.ch.mc .cur{position:absolute;top:0;bottom:0;width:1px;background:var(--ink);pointer-events:none}.ch.mc .us{position:absolute;top:0;bottom:0;right:0;background:#fbeae8}.ax2{display:flex;justify-content:space-between;font-size:13px;font-weight:700}.one{font-weight:700;margin-top:14px;min-height:3.4em}#one{margin-top:8px}
 @media(max-width:820px){.wt{grid-template-columns:1fr}}@media(max-width:620px){.ppl{grid-template-columns:repeat(10,1fr);gap:5px 8px;padding-inline:16px}}
 .bar2.off{visibility:hidden}
+.dice .dr{min-height:0;font-size:20px;margin-top:8px}.rb{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;margin-top:8px}.dice .btn,.dice .lnk{touch-action:manipulation;user-select:none;-webkit-user-select:none}.dice .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #c79a00}.dice .lnk{margin-top:4px}
+.cnt{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:20px;border-top:2px solid var(--ink);padding-top:12px;font-weight:700;font-size:15px}.cnt b{display:block;white-space:nowrap;font-size:28px;font-variant-numeric:tabular-nums}.avg{display:block;width:100%;height:auto;margin-top:8px;border-bottom:3px solid var(--ink)}.avg text{font:700 12px "Zen Kaku Gothic New",sans-serif}.dice .say2{font-weight:700;min-height:5.4em;margin-top:10px}
 </style></head><body>
 <header><div class="in"><a class="name" href="./"><img src="img/icon.png" alt="">4児パパゆるFIRE研究所</a><a href="./">ホームに戻る</a></div></header><section class="band hero"><div class="in"><div class="t"><h1><span>モンテカルロ・</span><span>シミュレーション</span></h1><p>お金がとちゅうでなくならないかを、3000通りの未来で調べます。</p></div><img src="img/7/f4.webp" alt="" width="330" height="420"></div></section>
 <section class="band what"><div class="in"><h2><span>モンテカルロ・</span><span>シミュレーションって、</span><span>なに？</span></h2>
 <div class="wt"><div><p>未来のことは、だれにも分かりません。株のねだんは、上がる年もあれば、下がる年もあります。</p><p>そこで、<b>コンピューターにサイコロをふってもらいます。</b></p>
 <ol><li>サイコロをふって、その年に上がるか下がるかを決めます。</li><li>それを何十年分もくり返すと、1人分の未来ができます。</li><li>同じことを3000人分やって、お金がなくならなかった人を数えます。</li></ol>
 <p>天気予報の「雨がふる<ruby>確率<rt>かくりつ</rt></ruby>は30％」と似ています。未来を当てるのではなく、<b>どれくらい起こりそうかを見るもの</b>です。</p><p class="fine">名前は、カジノで有名なモナコの町「モンテカルロ」から来ています。</p></div>
-<div class="dice"><h3>サイコロで、ためしてみよう</h3><p>100万円を10年、投資したことにします。</p><div class="db" id="db" aria-hidden="true"></div><p class="dr" id="dr" aria-live="polite"></p><button class="btn" id="roll">サイコロをふる</button><p class="fine" id="dh">1が出たら30％下がる、2なら5％下がる。3なら10％、4なら15％、5なら25％、6なら40％上がる、というたとえです。</p></div></div></div></section>
+<div class="dice"><h3>サイコロで、ためしてみよう</h3><p>100万円を10年、投資したことにします。</p><div class="db" id="db" aria-hidden="true"></div><p class="dr" id="dr"></p><div class="rb"><button class="btn" id="roll">サイコロをふる</button><button class="lnk" id="r100">100回まとめてふる</button></div>
+<div class="cnt"><div>ふった回数<b class="big" id="dc"></b></div><div>ここまでの平均<b class="big" id="da"></b></div></div>
+<svg class="avg" id="av" viewBox="0 0 300 110" role="img" aria-label="ふった回数がふえるほど、平均が240万円に近づくグラフ"></svg><p class="say2" id="ds"></p><p class="fine" id="dh">1が出たら30％下がる、2なら5％下がる。3なら10％、4なら15％、5なら25％、6なら40％上がる、というたとえです。本当の株価の平均ではありません。</p></div></div></div></section>
 <section class="band sim"><div class="in"><h2>自分の数字で、やってみる</h2><p class="lead">計算はこの画面の中だけで行います。入れた数字は、外には送られません。</p>
 <div class="calc" style="margin-top:34px"><div>
 <h2 class="ph c">使う</h2><div id="g3"></div><h2 class="ph d">値動き</h2><div id="g4"></div><h2 class="ph a">使う前に、貯める</h2><div id="g1"></div>
@@ -117,8 +121,14 @@ function life(){if(who<0){$("ot").textContent="押すたびに、3000人の中�
 $("one").onclick=()=>{who=Math.floor(Math.random()*N);draw();tip(D.Ys)};
 function tip(y){if(!D)return;const q=D.q;$("cur").style.left=`min(${y/D.Ys*100}%,100% - 1px)`;$("tip").innerHTML=`${y?y+"年後":"いま"}　お金が残っている人 100人中${of100(D.alive[y])}人<br>運が悪い人 ${yen(q[0][y])}　真ん中 ${yen(q[1][y])}　運が良い人 ${yen(q[2][y])}`}
 const mv=e=>{const b=$("ch").getBoundingClientRect();if(D)tip(Math.min(D.Ys,Math.max(0,Math.round((e.clientX-b.left)/b.width*D.Ys))))};$("ch").onpointermove=mv;$("ch").onpointerdown=mv;
-const FC=["⚀","⚁","⚂","⚃","⚄","⚅"],RT=[.7,.95,1.1,1.15,1.25,1.4];let hist=[];
-function roll(first){let v=100;const a=[];for(let i=0;i<10;i++){const d=Math.floor(Math.random()*6);v*=RT[d];a.push([d,v])}const M=Math.max(100,...a.map(x=>x[1]));$("db").innerHTML=a.map(([d,x])=>`<div class="${d<2?"dn":""}">${FC[d]}<i style="height:${Math.max(2,x/M*135)}px"></i></div>`).join("");hist.push(Math.round(v));$("dr").innerHTML=`100万円が、10年で${n(v)}万円になりました。${hist.length>1?`<br>ここまで：${hist.slice(-5).map(x=>n(x)+"万円").join("、")}`:"<br>もう一度ふると、ちがう未来になります。"}`}
+const FC=["⚀","⚁","⚂","⚃","⚄","⚅"],RT=[.7,.95,1.1,1.15,1.25,1.4];let cnt=0,sum=0,avs=[];const GOAL=240;
+function throw1(){let v=100;const a=[];for(let i=0;i<10;i++){const d=Math.floor(Math.random()*6);v*=RT[d];a.push([d,v])}cnt++;sum+=v;avs.push(sum/cnt);return a}
+function roll(k=1){let a;for(let i=0;i<k;i++)a=throw1();const M=Math.max(100,...a.map(x=>x[1])),v=a[9][1],m=sum/cnt,g=Math.round(Math.abs(m-GOAL)),gt=g?`240万円まで、あと${g}万円の差。`:"240万円と、ほぼぴったりです。";
+ $("db").innerHTML=a.map(([d,x])=>`<div class="${d<2?"dn":""}">${FC[d]}<i style="height:${Math.max(2,x/M*135)}px"></i></div>`).join("");$("dr").textContent=`${k>1?"最後の1回は、":"10年後は、"}${n(v)}万円`;$("dc").textContent=n(cnt)+"回";$("da").textContent=n(m)+"万円";
+ const T=Math.log(Math.max(10,cnt)),X=i=>6+Math.log(i)/T*286,p=[];for(let i=1;i<=cnt;i=Math.max(i+1,Math.floor(i*1.03)))p.push([i,avs[i-1]]);p.push([cnt,m]);const w=Math.max(60,...p.map(x=>Math.abs(x[1]-GOAL))),Y=x=>55-(x-GOAL)/w*46;
+ $("av").innerHTML=`<path d="M4 ${Y(GOAL)}H296" stroke="#c3201d" stroke-width="2" stroke-dasharray="5 4"/><text x="296" y="106" text-anchor="end" fill="#c3201d">点線＝計算上の平均 240万円</text><path d="${p.map(([i,x],q)=>`${q?"L":"M"}${X(i).toFixed(1)} ${Y(x).toFixed(1)}`).join("")}" fill="none" stroke="#1c5442" stroke-width="3" stroke-linejoin="round"/><circle cx="${X(cnt)}" cy="${Y(m)}" r="5" fill="#1c5442"/>`;
+ $("ds").textContent=cnt<10?"1回ごとの結果は、ばらばらです。もっとふってみましょう。":cnt<100?`${gt}まだ、ふらふらしています。`:cnt<500?`${gt}だんだん落ち着いてきました。`:`${gt}たくさんふるほど平均に近づく。これを「大数の法則」といいます。`}
+$("r100").onclick=()=>roll(100);
 new IntersectionObserver(e=>$("bar2").classList.toggle("off",!e[0].isIntersecting)).observe(document.querySelector(".sim"));
 $("roll").onclick=()=>roll();roll();show();calc();
 }</script></body></html>
