@@ -60,7 +60,7 @@ footer{background:var(--deep);color:#dfe9e3;font-size:14px;padding:34px max(5vw,
 @media(max-width:820px){nav{display:none}.cards{grid-template-columns:1fr}.list{columns:1}.moshi .in,.two,.me .two{grid-template-columns:1fr}}
 @media(max-width:620px){.hero{padding-top:30px}.hero .in{grid-template:"v" "p" "t"/1fr;gap:0}.fuku{width:92%;margin-top:60px}.voice{font-size:13px;padding:4px 8px}.hero .pic{border-bottom:10px solid var(--wood);margin-inline:-18px}.hero .txt{padding:28px 0 32px}.moshi{padding-inline:0}.moshi .in{padding-inline:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
-@media(min-width:821px){.try .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head><body>
+@media(min-width:821px){.try .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}.gm .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,60px);align-items:center}.gm p{margin:14px 0 20px}.gi{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gi img{width:100%;height:auto;background:#eaf2ee;border-radius:6px}@media(max-width:820px){.gm .in{grid-template-columns:1fr}}</style></head><body>
 <header><div class="in"><a class="name" href="#top"><img src="img/icon.png" alt="">4児パパゆるFIRE研究所</a>
 <nav aria-label="メニュー"><a href="#start">はじめての方へ</a><a href="#try">計算する</a><a href="#moshimo">もしもシリーズ</a><a href="#app">アプリ</a><a href="#me">自己紹介</a></nav></div></header>
 <main id="top">
@@ -79,6 +79,7 @@ footer{background:var(--deep);color:#dfe9e3;font-size:14px;padding:34px max(5vw,
 
 <section class="band try" id="try"><div class="in"><h2><span>自分の数字で、</span><span>ためしてみる</span></h2><div class="cards"><a href="sim.html"><img src="img/7/s5.webp" alt="" width="800" height="450"><b>投資シミュレーション</b><span>元本、積み立て、取り崩しまで。80年先まで計算できます。</span></a><a href="plan.html"><img src="img/7/s1.webp" alt="" width="800" height="450"><b>5年で1000万円 わが家の計画表</b><span>毎月いくら必要かと、次にやることが分かります。</span></a><a href="mc.html"><img src="img/7/s4.webp" alt="" width="800" height="450"><b>モンテカルロ・シミュレーション</b><span>株価の上がり下がりも入れて、お金がなくならないかを調べます。</span></a><a href="if.html"><img src="img/7/s2.webp" alt="" width="800" height="450"><b>もしも日本のインフレが◯％だったら</b><span>将来のお金が、今のお金でいくら分かを計算します。</span></a></div></div></section>
 
+<section class="band gm" id="game"><div class="in"><div><h2><span>お金のボードゲーム、</span><span>つくっています</span></h2><p>赤ちゃんから始めて、完全FIREを目指すゲームです。まずは最初の場面「生まれのルーレット」だけ、遊べるようになりました。最大4人で遊べます。</p><a class="btn" href="umare.html">生まれのルーレットを回す</a></div><div class="gi"><img src="img/game/u1.webp" alt="" width="480" height="400"><img src="img/game/u6.webp" alt="" width="480" height="400"><img src="img/game/u12.webp" alt="" width="480" height="400"><img src="img/game/u20.webp" alt="" width="480" height="400"></div></div></section>
 <section class="band" id="start"><div class="in"><h2>はじめての方は、この3本から</h2><div class="cards" id="first"></div></div></section>
 
 <section class="band moshi" id="moshimo"><div class="in"><img class="shot" src="img/moshimo1.webp" alt="もしもシリーズ第1回「産業革命がなかったら？」"><div><h2><span>もしもから学ぶ、</span><span>お金の基礎知識</span></h2><p>有名な出来事や偉人、法則に「もしも〜だったら？」と問いかけて、歴史の知恵をFIREに生かすシリーズです。</p><a class="btn" href="https://www.youtube.com/playlist?list=PLKnYRkeaEMRY">シリーズを見る</a></div></div></section>
