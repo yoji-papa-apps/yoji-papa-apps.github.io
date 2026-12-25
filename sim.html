@@ -63,7 +63,7 @@ td small{display:block;font-size:13px;line-height:1.4;color:#41534a}td b{font-si
 </div></section>
 <div class="bar2" id="bar2" aria-hidden="true"><span id="bq"></span><b class="big" id="bv"></b></div>
 
-<section class="band go"><div class="in"><h2><span>株価の上がり下がりも入れて、</span><span>もっと細かく知りたい方はこちら</span></h2><a href="mc.html">モンテカルロ・シミュレーションへ</a></div></section><section class="band go g2"><div class="in"><h2>5年で1000万円を目指すなら</h2><a href="plan.html">わが家の計画表へ</a></div></section>
+<section class="band go"><div class="in"><h2><span>株価の上がり下がりも入れて、</span><span>もっと細かく知りたい方はこちら</span></h2><a href="mc.html">モンテカルロ・シミュレーションへ</a></div></section><section class="band go g2"><div class="in"><h2><span>もしも、日本のインフレが</span><span>◯％だったら？</span></h2><a href="if.html#hikitsugi">同じ数字で、インフレを計算する</a></div></section><section class="band go g2"><div class="in"><h2>5年で1000万円を目指すなら</h2><a href="plan.html">わが家の計画表へ</a></div></section>
 <footer><div class="in"><p>このサイトは、個人の体験と考えを紹介するものです。特定の商品をすすめるものではありません。投資には元本割れの可能性があります。最後の判断は、ご自身でお願いします。</p><p>© 4児パパゆるFIRE研究所</p></div></footer>
 <script>{const $=i=>document.getElementById(i),KEY="yfire_sim",DEF={want:"end",p:100,m:3,y:20,r:9,goal:2000,h:0,u:30,ur:9,mode:"rate",wr:5.5,wa:10,drop:false,use:true};let S={...DEF};try{const o=JSON.parse(localStorage[KEY]||"{}");for(const k in DEF)if(typeof o[k]==typeof DEF[k])S[k]=o[k]}catch(e){}
 const n=v=>Math.round(v).toLocaleString("ja-JP"),yen=v=>{v=Math.round(v);if(v>=1e8)return`${(Math.floor(v/1e7)/10).toLocaleString("ja-JP")}兆円`;if(v>=1e6)return n(v/1e4)+"億円";return v>=10000?`${Math.floor(v/1e4)}億${v%1e4?n(v%1e4)+"万":""}円`:n(v)+"万円"},f1=v=>(Math.round(v*10)/10).toLocaleString("ja-JP"),mo1=v=>v>=1000?yen(v):f1(v)+"万円",mi=r=>Math.pow(1+r/100,1/12)-1;
@@ -100,7 +100,7 @@ function calc(skip){const q=solve();
  try{localStorage[KEY]=JSON.stringify(S)}catch(e){}
  const T={end:[`${S.y}年後の金額`,()=>yen(R.peakAdd)],m:[`${S.y}年で${yen(S.goal)}にするには、毎月`,()=>f1(Math.ceil(q.m*10-1e-6)/10)+"万円"],y:[`${yen(S.goal)}になるまで`,()=>q.mo?ym(q.mo):"もう届いています"],r:[`${S.y}年で${yen(S.goal)}にするには、年利`,()=>(Math.ceil(q.r*100-1e-6)/100)+"％"]}[S.want];
  if(!q.ok){$("q").textContent=$("bq").textContent=T[0];$("v").textContent=$("bv").textContent="届きません";$("brk").textContent="元本か毎月の積立額を増やしてみてください。";["ch","ax","tip","out","nisa","tb"].forEach(i=>$(i).innerHTML="");last=null;return}
- const R=run(q,false),X=S.use&&S.drop?run(q,true):null;last={R,X,q};
+ const R=run(q,false),X=S.use&&S.drop?run(q,true):null;last={R,X,q};try{localStorage.yfire_carry=JSON.stringify({p:S.p,m:Math.round(q.m*10)/10,y:Math.min(80,Math.round(q.mo/12)),h:S.h,u:S.u,r:Math.round(q.r*100)/100,ur:S.ur,use:S.use,mode:S.mode,wa:S.wa,wr:S.wr})}catch(e){}
  $("q").textContent=$("bq").textContent=T[0];$("v").textContent=$("bv").textContent=T[1]();
  $("brk").textContent=`元本 ${yen(S.p)}＋積立 ${yen(R.put-S.p)}＋増えた分 ${yen(R.peakAdd-R.put)}`;
  const M=Math.max(...R.rows.map(r=>r.b),1),pw=10**Math.floor(Math.log10(M)),st=[1,2,5,10].map(x=>x*pw/2).find(x=>M/x<=4)||pw*5,top=M*1.06;let gl="";for(let v=st;v<top;v+=st)gl+=`<div class="gl" style="bottom:${v/top*100}%">${yen(v)}</div>`;

@@ -60,7 +60,7 @@ footer{background:var(--deep);color:#dfe9e3;font-size:14px;padding:34px max(5vw,
 @media(max-width:820px){nav{display:none}.cards{grid-template-columns:1fr}.list{columns:1}.moshi .in,.two,.me .two{grid-template-columns:1fr}}
 @media(max-width:620px){.hero{padding-top:30px}.hero .in{grid-template:"v" "p" "t"/1fr;gap:0}.fuku{width:92%;margin-top:60px}.voice{font-size:13px;padding:4px 8px}.hero .pic{border-bottom:10px solid var(--wood);margin-inline:-18px}.hero .txt{padding:28px 0 32px}.moshi{padding-inline:0}.moshi .in{padding-inline:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
-</style></head><body>
+@media(min-width:821px){.try .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head><body>
 <header><div class="in"><a class="name" href="#top"><img src="img/icon.png" alt="">4児パパゆるFIRE研究所</a>
 <nav aria-label="メニュー"><a href="#start">はじめての方へ</a><a href="#try">計算する</a><a href="#moshimo">もしもシリーズ</a><a href="#app">アプリ</a><a href="#me">自己紹介</a></nav></div></header>
 <main id="top">
@@ -77,7 +77,7 @@ footer{background:var(--deep);color:#dfe9e3;font-size:14px;padding:34px max(5vw,
 <div class="plot" id="plot" role="img" aria-label="2021年3月から2026年11月までの投資資産のグラフ。元本940万円、評価額1382万円まで増え、2031年3月の目標3000万円へ向かっています"><div class="grid" style="bottom:31%"><span>1000万円</span></div><div class="grid" style="bottom:62%"><span>2000万円</span></div><div class="grid goal3" style="bottom:93%"><span>目標 3000万円</span></div><svg class="dash" id="dash" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="dp"/></svg></div></div>
 <div class="years" id="years"></div><p class="fine">月末の数字です。2021年10月までは、入れたお金だけの記録です。点線は目標までの道で、増え方の予想ではありません。</p></div></section>
 
-<section class="band try" id="try"><div class="in"><h2><span>自分の数字で、</span><span>ためしてみる</span></h2><div class="cards"><a href="sim.html"><img src="img/7/s5.webp" alt="" width="800" height="450"><b>投資シミュレーション</b><span>元本、積み立て、取り崩しまで。80年先まで計算できます。</span></a><a href="plan.html"><img src="img/7/s1.webp" alt="" width="800" height="450"><b>5年で1000万円 わが家の計画表</b><span>毎月いくら必要かと、次にやることが分かります。</span></a><a href="mc.html"><img src="img/7/s4.webp" alt="" width="800" height="450"><b>モンテカルロ・シミュレーション</b><span>株価の上がり下がりも入れて、お金がなくならないかを調べます。</span></a></div></div></section>
+<section class="band try" id="try"><div class="in"><h2><span>自分の数字で、</span><span>ためしてみる</span></h2><div class="cards"><a href="sim.html"><img src="img/7/s5.webp" alt="" width="800" height="450"><b>投資シミュレーション</b><span>元本、積み立て、取り崩しまで。80年先まで計算できます。</span></a><a href="plan.html"><img src="img/7/s1.webp" alt="" width="800" height="450"><b>5年で1000万円 わが家の計画表</b><span>毎月いくら必要かと、次にやることが分かります。</span></a><a href="mc.html"><img src="img/7/s4.webp" alt="" width="800" height="450"><b>モンテカルロ・シミュレーション</b><span>株価の上がり下がりも入れて、お金がなくならないかを調べます。</span></a><a href="if.html"><img src="img/7/s2.webp" alt="" width="800" height="450"><b>もしも日本のインフレが◯％だったら</b><span>将来のお金が、今のお金でいくら分かを計算します。</span></a></div></div></section>
 
 <section class="band" id="start"><div class="in"><h2>はじめての方は、この3本から</h2><div class="cards" id="first"></div></div></section>
 
