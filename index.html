@@ -22,10 +22,10 @@ nav{display:flex;gap:4px}nav a{padding:10px;text-decoration:none;font-weight:700
 .btn.red{background:var(--red);color:#fff;box-shadow:0 5px 0 #7d1010}
 a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .hero{background:var(--board);color:var(--chalk);border-bottom:16px solid var(--wood);padding-block:clamp(30px,3.4vw,48px) 0}
-.hero .in{display:grid;grid-template:"v v" auto "p t" auto/minmax(0,5fr) minmax(0,6fr);gap:52px clamp(30px,7vw,100px);align-items:end}
+.hero .in{display:grid;grid-template:"v v" auto "p t" auto/minmax(0,1fr) minmax(0,1fr);gap:52px clamp(28px,5vw,64px);align-items:end}
 .hero h1{font-size:clamp(33px,5.1vw,62px)}.hero .txt{padding-bottom:clamp(36px,5vw,64px)}.hero p{margin:18px 0 28px;font-size:18px;max-width:34em}
-.hero .val{grid-area:v;align-self:center;color:var(--sun);font-size:clamp(26px,8.6vw,68px)}.hero .txt{grid-area:t}.hero .pic{grid-area:p}.hero h2{font-size:clamp(26px,3.3vw,42px)}
-.fuku .lab{position:absolute;left:-15.71%;bottom:0;width:128.57%;max-width:none;height:auto}.bub{position:absolute;left:16.4%;top:47%;width:9px;height:9px;background:#ffe478;opacity:0;animation:bub 3s steps(9) infinite}.b2{left:17.6%;animation-delay:1.5s;width:6px;height:6px}.b3,.b4{left:65.6%;top:50%;background:#8cd0fa;animation-delay:.8s}.b4{left:67%;width:6px;height:6px;animation-delay:2.2s}@keyframes bub{0%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translate(6px,-70px)}}.calm .bub{animation:none}
+.hero .val{grid-area:v;align-self:center;color:var(--sun);font-size:clamp(26px,8.6vw,68px)}.hero .txt{grid-area:t}.hero .pic{grid-area:p}.hero h2{font-size:clamp(26px,3vw,38px)}@media(min-width:1100px){.hero .val{font-size:clamp(46px,4.2vw,54px);white-space:nowrap}.hero .val br{display:none}.fuku{max-width:530px}}
+.fuku .lay{position:absolute;inset:0}.fuku.jump .lens{visibility:hidden}.voice{position:absolute;transform:translate(-50%,-100%);background:#fff;color:var(--ink);font:700 15px/1.4 "Zen Kaku Gothic New",sans-serif;padding:5px 11px;border:2px solid var(--ink);border-radius:6px;white-space:nowrap}.voice::after{content:"";position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:var(--ink)}.voice.pop{animation:pop .3s}
 .goal{margin-top:38px}.goal .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}.goal b{color:var(--sun);font-size:clamp(28px,3.6vw,42px)}
 .bar{height:26px;background:var(--deep);margin:8px 0;border:3px solid var(--chalk)}.bar i{display:block;height:100%;width:46%;background:repeating-linear-gradient(90deg,var(--sun) 0 14px,#f3c81c 14px 16px)}
 .goal small{font-size:14px}
@@ -41,7 +41,7 @@ a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .me .two{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}dl{margin-top:22px}dl div{display:grid;grid-template-columns:7em minmax(0,1fr);padding:12px 0;border-bottom:1px solid #b9c8c0}dt{font-weight:900}
 .end{background:var(--board);color:var(--chalk);border-top:16px solid var(--wood);text-align:center}.end p{margin:14px auto 28px;max-width:36em}
 footer{background:var(--deep);color:#dfe9e3;font-size:14px;padding:34px max(5vw,18px)}
-.fuku{position:relative;display:block;width:100%;max-width:500px;margin:0 auto;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.fuku img{width:100%}.fuku:focus-visible{outline:3px solid var(--sun)}
+.fuku{position:relative;display:block;width:100%;max-width:620px;margin:0 auto;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.fuku img{width:100%}.fuku:focus-visible{outline:3px solid var(--sun)}
 .fuku .up{position:absolute;inset:0;visibility:hidden}.fuku.jump .up{visibility:visible}.fuku.jump .base{visibility:hidden}.fuku.jump .up{animation:hop .55s 2}@keyframes hop{0%,100%{transform:none}15%{transform:scaleY(.95)}55%{transform:translateY(-9%)}}.fuku img{transform-origin:50% 100%}
 .say{position:absolute;left:50%;bottom:97%;transform:translateX(-52%) scale(0);transform-origin:50% 100%;background:var(--chalk);color:var(--ink);font:900 17px/1.5 "Zen Kaku Gothic New",sans-serif;padding:9px 18px;border-radius:6px;width:max-content;max-width:min(290px,86vw);transition:transform .18s}.say::after{content:"";position:absolute;left:50%;top:100%;border:9px solid transparent;border-top-color:var(--chalk)}.fuku.jump .say,.fuku.talk .say{transform:translateX(-52%) scale(1)}
 .road .top{display:flex;justify-content:space-between;align-items:end;gap:14px 24px;flex-wrap:wrap}.key{display:flex;gap:18px;font-weight:700;font-size:15px}.key i{display:inline-block;width:16px;height:16px;margin-right:6px;vertical-align:-2px;background:var(--board)}.key .g{background:#f0bf14}
@@ -56,9 +56,9 @@ footer{background:var(--deep);color:#dfe9e3;font-size:14px;padding:34px max(5vw,
 .years{display:flex;gap:6px;margin-top:14px}.years button{flex:1;min-height:46px;padding:4px 2px;border:2px solid var(--board);border-radius:6px;background:#fff;color:var(--board);font:700 15px/1.25 "Zen Kaku Gothic New",sans-serif;cursor:pointer}.years button[aria-pressed=true]{background:var(--board);color:#fff}.years button:hover{border-color:var(--red)}.years .play{background:var(--sun);border-color:var(--sun);color:var(--ink);font-weight:900}.years button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .fine{font-size:14px;margin-top:12px;color:#4c5f56}
 @media(max-width:820px){.note{position:static;width:auto;margin-bottom:40px}.note p{min-height:4.95em}.years{display:grid;grid-template-columns:repeat(5,1fr)}.years button{font-size:13px}.pin{width:10px;height:10px;margin-left:-5px;border-width:2px}}
-.calm .fuku.jump .up,.calm .note.pop{animation:none}.calm .bar1,.calm .pin,.calm .dash.on{transition:none}
+.calm .voice.pop,.calm .fuku.jump .up,.calm .note.pop{animation:none}.calm .bar1,.calm .pin,.calm .dash.on{transition:none}
 @media(max-width:820px){nav{display:none}.cards{grid-template-columns:1fr}.list{columns:1}.moshi .in,.two,.me .two{grid-template-columns:1fr}}
-@media(max-width:620px){.hero{padding-top:30px}.hero .in{grid-template:"v" "p" "t"/1fr;gap:0}.fuku{width:76%;margin-top:62px}.hero .pic{border-bottom:10px solid var(--wood);margin-inline:-18px}.hero .txt{padding:28px 0 32px}.moshi{padding-inline:0}.moshi .in{padding-inline:18px}}
+@media(max-width:620px){.hero{padding-top:30px}.hero .in{grid-template:"v" "p" "t"/1fr;gap:0}.fuku{width:92%;margin-top:60px}.voice{font-size:13px;padding:4px 8px}.hero .pic{border-bottom:10px solid var(--wood);margin-inline:-18px}.hero .txt{padding:28px 0 32px}.moshi{padding-inline:0}.moshi .in{padding-inline:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
 </style></head><body>
 <header><div class="in"><a class="name" href="#top"><img src="img/icon.png" alt="">4児パパゆるFIRE研究所</a>
@@ -70,7 +70,7 @@ footer{background:var(--deep);color:#dfe9e3;font-size:14px;padding:34px max(5vw,
 <a class="btn" href="https://www.youtube.com/@fukusuke0825?sub_confirmation=1">YouTubeでチャンネル登録</a>
 <div class="goal"><div class="row"><span>今の投資資産　<b class="big">1382万円</b></span><span>目標 3000万円</span></div>
 <div class="bar" role="img" aria-label="目標の46パーセントまで来ました"><i></i></div><small>目標の46％。2021年3月に投資を始め、2031年3月までの10年で挑戦しています（2026年11月の数字）。</small></div>
-</div><div class="pic"><button class="fuku" id="fuku" type="button" aria-label="ふくすけに話しかける"><span class="say" id="say" aria-live="polite">ようこそ！</span><img class="base" src="img/fuku-still.webp" width="560" height="540" alt=""><img class="up" src="img/fuku-jump.webp" width="560" height="540" alt=""><img class="lab" src="img/lab.webp" width="720" height="540" alt=""><i class="bub"></i><i class="bub b2"></i><i class="bub b3"></i><i class="bub b4"></i></button></div></div></section>
+</div><div class="pic"><button class="fuku" id="fuku" type="button" aria-label="ふくすけに話しかける"><span class="say" id="say" aria-live="polite">ようこそ！</span><img class="base" src="img/look-still.webp" width="720" height="650" alt=""><img class="up" src="img/look-jump.webp" width="720" height="650" alt=""><img class="lay" src="img/island.webp" width="720" height="650" alt="小さな島で、寝そべったり本を読んだりして、ゆるFIREを楽しむ人たち"><img class="lay lens" src="img/lens.webp" width="720" height="650" alt=""><span class="voice" id="voice"></span></button></div></div></section>
 
 <section class="band road" id="road"><div class="in"><div class="top"><h2><span>3000万円までの、</span><span>リアルな道のり</span></h2><div class="key"><span><i></i>入れたお金（元本）</span><span><i class="g"></i>増えた分</span></div></div>
 <div class="stage"><div class="note" id="note"><div class="d" id="nd"></div><div class="v big" id="nv"></div><div class="s" id="ns"></div><p id="nt"></p></div>
@@ -128,7 +128,8 @@ play(true);at(0);
 if(calm){play(false);at(7)}
 new IntersectionObserver(e=>vis=e[0].isIntersecting,{threshold:.25}).observe(plot);requestAnimationFrame(tick);
 }{
-const f=document.getElementById("fuku"),s=document.getElementById("say"),b=f.querySelector(".base"),T=["ようこそ！","今日は何を研究しますか？","動画も見ていってくださいね"];let n=0,t;
-if(!calm){const i=new Image;i.onload=()=>b.src=i.src;i.src="img/fuku-wave.webp"}
+const f=document.getElementById("fuku"),s=document.getElementById("say"),b=f.querySelector(".base"),T=["ようこそ！","いっしょに、この島へ！","動画も見ていってくださいね"];let n=0,t;
+if(!calm){const i=new Image;i.onload=()=>b.src=i.src;i.src="img/look.webp"}
+const V=[[27,68,"月曜の朝なのに、のんびり"],[50,59,"今日は、海にうかぶ日"],[76,64,"好きな本を、好きなだけ"],[40,66,"パパ、毎日あそべるね！"],[62,71,"仕事は週3日だけにしたよ"]],o=document.getElementById("voice");let q=0;const talk=()=>{const[x,y,c]=V[q++%V.length];o.style.left=x+"%";o.style.top=y+"%";o.textContent=c;o.classList.remove("pop");void o.offsetWidth;o.classList.add("pop")};talk();if(!calm)setInterval(()=>document.hidden||talk(),3600);
 f.onclick=()=>{s.textContent=T[n++%3];f.classList.remove("jump");void f.offsetWidth;f.classList.add("jump","talk");clearTimeout(t);t=setTimeout(()=>f.classList.remove("jump"),1150);clearTimeout(f.u);f.u=setTimeout(()=>f.classList.remove("talk"),3200)};
 }</script></body></html>

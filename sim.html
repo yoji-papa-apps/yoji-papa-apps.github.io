@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>投資シミュレーション｜4児パパゆるFIRE研究所</title><meta name="description" content="今ある元本から、積み立て、ほったらかし、取り崩しまでを1本のグラフで計算できます。最長80年、毎月の積立0円にも対応しています。">
-<meta property="og:title" content="投資シミュレーション"><meta property="og:description" content="今ある元本から、積み立て、ほったらかし、取り崩しまでを1本のグラフで計算できます。最長80年、毎月の積立0円にも対応しています。"><meta property="og:type" content="website"><meta property="og:url" content="https://yoji-papa-apps.github.io/sim.html"><meta property="og:image" content="https://yoji-papa-apps.github.io/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>投資シミュレーション｜4児パパゆるFIRE研究所</title><meta name="description" content="今ある元本から、積み立てる、ほったらかす、取り崩すまでを1本のグラフで計算できます。最長80年、毎月の積立0円にも対応しています。">
+<meta property="og:title" content="投資シミュレーション"><meta property="og:description" content="今ある元本から、積み立てる、ほったらかす、取り崩すまでを1本のグラフで計算できます。最長80年、毎月の積立0円にも対応しています。"><meta property="og:type" content="website"><meta property="og:url" content="https://yoji-papa-apps.github.io/sim.html"><meta property="og:image" content="https://yoji-papa-apps.github.io/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet"><style>
 :root{color-scheme:light;--board:#1c5442;--deep:#123a2e;--wood:#8a5230;--red:#c3201d;--sun:#ffde3c;--chalk:#fffdf4;--ink:#1b2a24;--line:#b9c8c0;--water:#2f9fe6}
@@ -43,12 +43,12 @@ footer{background:var(--deep);color:#dfe9e3;font-size:14px;padding:34px max(5vw,
 .tb{margin:34px 0 0}.tb summary{font-size:17px;min-height:44px}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}th,td{padding:7px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{background:var(--board);color:#fff}
 .bar2{display:none}@media(max-width:820px){.bar2{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:4;background:var(--deep);color:var(--chalk);padding:8px 18px;justify-content:space-between;align-items:center;gap:12px;font-weight:700;font-size:14px;line-height:1.4}.bar2 b{color:var(--sun);font-size:26px;flex:none}body{padding-bottom:58px}}@media(max-width:420px){.ans{padding:16px}.row .num input{width:80px}}
 </style></head><body>
-<header><div class="in"><a class="name" href="./"><img src="img/icon.png" alt="">4児パパゆるFIRE研究所</a><a href="./">ホームに戻る</a></div></header><section class="band hero"><div class="in"><div class="t"><h1><span>貯めて、置いて、</span><span>使うまで。</span></h1><p>今ある元本から始めて、積み立て、ほったらかし、取り崩しまでを1本のグラフで見られます。それぞれ80年先まで計算できます。</p></div><img src="img/7/f5.webp" alt="" width="330" height="420"></div></section>
+<header><div class="in"><a class="name" href="./"><img src="img/icon.png" alt="">4児パパゆるFIRE研究所</a><a href="./">ホームに戻る</a></div></header><section class="band hero"><div class="in"><div class="t"><h1><span>貯めて、</span><span>ほったらかして、</span><span>使うまで。</span></h1><p>今ある元本から始めて、積み立てる、ほったらかす、取り崩すまでを1本のグラフで見られます。それぞれ80年先まで計算できます。</p></div><img src="img/7/f5.webp" alt="" width="330" height="420"></div></section>
 <section class="band sim"><div class="in">
 <fieldset class="seg"><legend>何を知りたいですか？</legend><div id="want"></div></fieldset>
 <div class="calc"><div>
 <h2 class="ph a">貯める</h2><div id="g1"></div>
-<h2 class="ph b">置いておく</h2><div id="g2"></div>
+<h2 class="ph b">ほったらかす</h2><div id="g2"></div>
 <h2 class="ph c">使う</h2><div id="g3"></div>
 <div class="acts"><button class="btn" id="me">4児パパの数字を入れる</button><button class="lnk" id="rs">最初に戻す</button></div>
 </div>
@@ -64,13 +64,13 @@ footer{background:var(--deep);color:#dfe9e3;font-size:14px;padding:34px max(5vw,
 <section class="band go"><div class="in"><h2>5年で1000万円を目指すなら</h2><a href="plan.html">わが家の計画表へ</a></div></section>
 <footer><div class="in"><p>このサイトは、個人の体験と考えを紹介するものです。特定の商品をすすめるものではありません。投資には元本割れの可能性があります。最後の判断は、ご自身でお願いします。</p><p>© 4児パパゆるFIRE研究所</p></div></footer>
 <script>{const $=i=>document.getElementById(i),KEY="yfire_sim",DEF={want:"end",p:100,m:3,y:20,r:9,goal:2000,h:0,u:30,ur:9,mode:"rate",wr:5.5,wa:10,drop:false,use:true};let S={...DEF};try{const o=JSON.parse(localStorage[KEY]||"{}");for(const k in DEF)if(typeof o[k]==typeof DEF[k])S[k]=o[k]}catch(e){}
-const n=v=>Math.round(v).toLocaleString("ja-JP"),yen=v=>{v=Math.round(v);if(v>=1e8)return`${(Math.floor(v/1e7)/10).toLocaleString("ja-JP")}兆円`;if(v>=1e6)return n(v/1e4)+"億円";return v>=10000?`${Math.floor(v/1e4)}億${v%1e4?n(v%1e4):""}万円`:n(v)+"万円"},f1=v=>(Math.round(v*10)/10).toLocaleString("ja-JP"),mo1=v=>v>=1000?yen(v):f1(v)+"万円",mi=r=>Math.pow(1+r/100,1/12)-1;
+const n=v=>Math.round(v).toLocaleString("ja-JP"),yen=v=>{v=Math.round(v);if(v>=1e8)return`${(Math.floor(v/1e7)/10).toLocaleString("ja-JP")}兆円`;if(v>=1e6)return n(v/1e4)+"億円";return v>=10000?`${Math.floor(v/1e4)}億${v%1e4?n(v%1e4)+"万":""}円`:n(v)+"万円"},f1=v=>(Math.round(v*10)/10).toLocaleString("ja-JP"),mo1=v=>v>=1000?yen(v):f1(v)+"万円",mi=r=>Math.pow(1+r/100,1/12)-1;
 const W=[["end","最後の金額"],["m","毎月の積立額"],["y","かかる年数"],["r","必要な年利"]];
 $("want").innerHTML=W.map(([k,t])=>`<button type="button" data-w="${k}">${t}</button>`).join("");
 const row=(k,t,a,b,c,u,s="",pk=[])=>`<div class="row" id="w_${k}"><div class="t"><label for="i_${k}">${t}</label><span class="num"><input id="i_${k}" type="number" inputmode="decimal" min="${a}" max="${b}" step="any"> ${u}</span></div>${s?`<small>${s}</small>`:""}<input type="range" id="s_${k}" min="${a}" max="${b}" step="${c}" aria-label="${t}">${pk.length?`<div class="pick">${pk.map(x=>[].concat(x)).map(([v,l])=>`<button type="button" data-k="${k}" data-v="${v}">${l||v+u}</button>`).join("")}</div>`:""}</div>`;
 const rate=(k,t)=>`<div class="row" id="w_${k}"><div class="t"><label for="i_${k}">${t}</label><span class="num"><input id="i_${k}" type="number" inputmode="decimal" min="0" max="30" step="any"> ％</span></div><div class="pick">${[9,10.5,12].map(v=>`<button type="button" data-k="${k}" data-v="${v}">${v}％</button>`).join("")}</div></div>`;
 $("g1").innerHTML=row("p","今ある元本",0,5000,10,"万円")+row("m","毎月の積立額",0,30,.5,"万円","0円にすると、元本だけをほったらかす計算になります。",[[0,"0円でほったらかし"]])+row("y","運用する年数",1,80,1,"年","",[10,30,50,70,80])+rate("r","年利（仮の数字）")+row("goal","目標の金額",100,20000,100,"万円");
-$("g2").innerHTML=row("h","積み立てをやめて、置いておく年数",0,80,1,"年","コーストFIREの考え方です。使わないなら0のままで大丈夫です。");
+$("g2").innerHTML=row("h","積み立てをやめて、ほったらかす年数",0,80,1,"年","積み立ても取り崩しもせず、増えるのを待つ期間です（コーストFIRE）。すぐに使い始めるなら0年にします。");
 $("g3").innerHTML=`<label class="ck"><input type="checkbox" id="use">取り崩しも計算する</label><div id="ub"><div class="pick" id="mode"><button type="button" data-m="rate">毎年、残りの◯％を使う</button><button type="button" data-m="amt">毎月、決まった額を使う</button></div>`+`<div class="row" id="w_wr"><div class="t"><label for="i_wr">1年に使う割合</label><span class="num"><input id="i_wr" type="number" inputmode="decimal" min="0" max="30" step="any"> ％</span></div><div class="pick">${[4,5.5].map(v=>`<button type="button" data-k="wr" data-v="${v}">${v}％</button>`).join("")}</div></div>`+row("wa","毎月使う額",0,100,1,"万円")+row("u","使う年数",1,80,1,"年")+rate("ur","使っている間の年利（仮の数字）")+`<label class="ck"><input type="checkbox" id="drop">使い始めの年に、30％下がったら？</label></div>`;
 const NUM=["p","m","y","r","goal","h","u","ur","wr","wa"],INT=["y","h","u"];
 NUM.forEach(k=>{const i=$("i_"+k),s=$("s_"+k),lo=+i.min,hi=+i.max;i.oninput=()=>{let v=parseFloat(i.value);if(!isFinite(v))return;v=Math.min(hi,Math.max(lo,v));if(INT.includes(k))v=Math.round(v);S[k]=v;calc(i)};i.onblur=()=>calc();if(s)s.oninput=()=>{S[k]=+s.value;calc()}});
@@ -104,15 +104,15 @@ function calc(skip){const q=solve();
  const M=Math.max(...R.rows.map(r=>r.b),1),pw=10**Math.floor(Math.log10(M)),st=[1,2,5,10].map(x=>x*pw/2).find(x=>M/x<=4)||pw*5,top=M*1.06;let gl="";for(let v=st;v<top;v+=st)gl+=`<div class="gl" style="bottom:${v/top*100}%">${yen(v)}</div>`;
  $("ch").innerHTML=R.rows.map((r,i)=>`<div class="c ${r.k}" data-n="${i}"><i style="height:${r.b/top*100}%;background:linear-gradient(0deg,var(--board) ${r.b?Math.min(100,Math.max(0,r.c/r.b*100)):0}%,#f0bf14 0)"></i></div>`).join("")+gl;
  if(X){const N=X.rows.length,k0=X.rows.findIndex(r=>r.k=="use")-1,d=X.rows.map((r,i)=>i<k0?"":`${i==k0?"M":"L"}${(i+.5)/N*100} ${100-r.b/top*100}`).join("");$("ch").insertAdjacentHTML("beforeend",`<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#c3201d" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>`)}$("kd").hidden=!X;
- const cnt=k=>R.rows.filter(r=>r.k==k).length;$("ax").innerHTML=[[S.m||S.want=="m"?"貯める":"ほったらかし",cnt("add")+1],["置く",cnt("hold")],["使う",cnt("use")]].filter(x=>x[1]).map(([t,c])=>`<span style="flex:${c}">${c/R.rows.length>.09?t:""}</span>`).join("");
- const o=[["物価が毎年2％上がった場合の、今の価値",yen(R.peakAdd/1.02**(q.mo/12))]];if(S.h)o.push([`${S.h}年置いたあと`,yen(R.peak)]);if(S.use){const f=R.rows.find(r=>r.k=="use"),L=R.rows.length-1;
+ const cnt=k=>R.rows.filter(r=>r.k==k).length;$("ax").innerHTML=[[S.m||S.want=="m"?"貯める":"ほったらかす",cnt("add")+1],["ほったらかす",cnt("hold")],["使う",cnt("use")]].filter(x=>x[1]).map(([t,c])=>`<span style="flex:${c}">${c/R.rows.length>(t.length>3?.26:.09)?t:""}</span>`).join("");
+ const o=[["物価が毎年2％上がった場合の、今の価値",yen(R.peakAdd/1.02**(q.mo/12))]];if(S.h)o.push([`${S.h}年ほったらかしたあと`,yen(R.peak)]);if(S.use){const f=R.rows.find(r=>r.k=="use"),L=R.rows.length-1;
   if(S.mode=="rate"){o.push(["使い始めの年の、毎月の額",mo1(R.peak*S.wr/1200)]);o.push([`${S.u}年目の、毎月の額`,mo1(R.rows[L].u/12)])}
   else o.push([R.out!=null?"お金がなくなるまで":`${S.u}年間、毎月${f1(S.wa)}万円`,R.out!=null?ym(R.out):"使い切りません"]);
   o.push([`${S.u}年で使える合計`,yen(R.total)]);o.push([`${S.u}年後に残るお金`,yen(R.end)]);
   if(X){o.push(["30％下がった場合に残るお金",yen(X.end)]);if(X.out!=null)o.push(["30％下がった場合、なくなるまで",ym(X.out)])}}
  $("out").innerHTML=o.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join("");
  const nm=[];if(q.m>30)nm.push("毎月30万円をこえる分は、新NISAの1年の枠（360万円）に入りません。");if(R.put>1800)nm.push("入れたお金が1800万円をこえるので、新NISAの枠には全部入りません。");$("nisa").textContent=nm.join("");
- let yy=0;$("tb").innerHTML=R.rows.map((r,i)=>`<tr><td>${i}</td><td>${{s:"スタート",add:"貯める",hold:"置く",use:"使う"}[r.k]}</td><td>${yen(r.c)}</td><td>${yen(r.b-r.c)}</td><td>${yen(r.b)}</td><td>${r.k=="use"?yen(r.u):"－"}</td></tr>`).join("");tip(R.rows.filter(r=>r.k=="s"||r.k=="add").length-1)}
+ let yy=0;$("tb").innerHTML=R.rows.map((r,i)=>`<tr><td>${i}</td><td>${{s:"スタート",add:"貯める",hold:"ほったらかす",use:"使う"}[r.k]}</td><td>${yen(r.c)}</td><td>${yen(r.b-r.c)}</td><td>${yen(r.b)}</td><td>${r.k=="use"?yen(r.u):"－"}</td></tr>`).join("");tip(R.rows.filter(r=>r.k=="s"||r.k=="add").length-1)}
 function tip(i){if(!last)return;const r=last.R.rows[i],x=last.X&&r.k=="use"?last.X.rows[i]:null;document.querySelectorAll(".ch .c").forEach((e,j)=>e.classList.toggle("on",j==i));$("tip").innerHTML=`${i?i+"年目":"スタート"}　合計 ${yen(r.b)}<br>入れたお金 ${yen(r.c)}　増えた分 ${yen(r.b-r.c)}${r.k=="use"?`<br>この年に使った額 ${yen(r.u)}`:""}${x?`<br>30％下がった場合 ${yen(x.b)}`:""}`}
 const mv=e=>{const b=$("ch").getBoundingClientRect(),N=last&&last.R.rows.length;if(N)tip(Math.min(N-1,Math.max(0,Math.floor((e.clientX-b.left)/b.width*N))))};$("ch").onpointermove=mv;$("ch").onpointerdown=mv;
 calc();
