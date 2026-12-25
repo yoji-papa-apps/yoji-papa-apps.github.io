@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>投資シミュレーション｜4児パパゆるFIRE研究所</title><meta name="description" content="今ある元本から、積み立て、ほったらかし、取り崩しまでを1本のグラフで計算できます。最長80年、毎月の積立0円にも対応しています。">
+<meta property="og:title" content="投資シミュレーション"><meta property="og:description" content="今ある元本から、積み立て、ほったらかし、取り崩しまでを1本のグラフで計算できます。最長80年、毎月の積立0円にも対応しています。"><meta property="og:type" content="website"><meta property="og:url" content="https://yoji-papa-apps.github.io/sim.html"><meta property="og:image" content="https://yoji-papa-apps.github.io/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light;--board:#1c5442;--deep:#123a2e;--wood:#8a5230;--red:#c3201d;--sun:#ffde3c;--chalk:#fffdf4;--ink:#1b2a24;--line:#b9c8c0;--water:#2f9fe6}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}body{margin:0;background:#fff;color:var(--ink);font:500 17px/1.8 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}h1,h2,.big{font-family:"M PLUS 1p","Hiragino Sans",sans-serif;font-weight:900;line-height:1.3}h1 span,h2 span{display:inline-block}h1{font-size:clamp(32px,5vw,58px)}h2{font-size:clamp(25px,3.6vw,38px)}h3{font-size:20px;font-weight:900;line-height:1.5}
+.band{padding:clamp(44px,6vw,80px) max(5vw,18px)}.in{max-width:1100px;margin:auto}img{display:block;max-width:100%}
+.trial{background:var(--sun);text-align:center;font-weight:900;font-size:15px;padding:8px 18px}
+.hero{background:var(--board);color:var(--chalk);border-bottom:16px solid var(--wood);padding-bottom:0}.hero .in{display:grid;grid-template-columns:7fr 4fr;gap:40px;align-items:end}.hero .t{padding-bottom:clamp(36px,5vw,64px)}.hero p{margin-top:18px;max-width:34em;font-size:18px}.hero img{width:min(300px,64%);margin:0 auto}
+.lead{margin-top:10px;max-width:42em}
+.calc{display:grid;grid-template-columns:6fr 5fr;gap:clamp(28px,5vw,60px);margin-top:30px;align-items:start}
+.row{padding:14px 0;border-bottom:1px solid var(--line)}.row label{display:flex;justify-content:space-between;gap:12px;font-weight:900;line-height:1.5}.row output{flex:none;font-size:21px;font-variant-numeric:tabular-nums}.row small{display:block;font-size:14px;line-height:1.6;color:#41534a}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;margin:2px 0 0;background:none;cursor:pointer}input[type=range]::-webkit-slider-runnable-track{height:10px;background:#d5e0da;border-radius:5px}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:6px;background:var(--red);border:3px solid #fff;box-shadow:0 0 0 2px var(--red)}input[type=range]::-moz-range-track{height:10px;background:#d5e0da;border-radius:5px}input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:6px;background:var(--red);border:3px solid #fff}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.ans{position:sticky;top:16px;border:4px solid var(--board);border-radius:6px;padding:20px 24px 24px}.ans .m{font-weight:700}.ans .v{font-size:clamp(38px,5vw,56px);line-height:1.2;font-variant-numeric:tabular-nums}.ans .msg{margin-top:12px;font-weight:700}
+.two{display:grid;gap:14px;margin-top:14px}.lane b{white-space:nowrap;flex:none;font-variant-numeric:tabular-nums;font-size:19px}.lane div{display:flex;justify-content:space-between;font-size:15px;font-weight:700;gap:8px}.lane i{display:block;height:20px;background:#e3ebe7;margin-top:2px;position:relative;overflow:hidden}.lane i::before{content:"";position:absolute;inset:0;background:var(--water);transform-origin:0 0;transform:scaleX(var(--w,0));transition:transform .25s}.lane.g i::before{background:#f0bf14}
+.fine{font-size:14px;line-height:1.7;color:#41534a;margin-top:16px}
+.fix{background:#eaf2ee}.holes{display:grid;grid-template-columns:5fr 6fr;gap:clamp(24px,4vw,56px);margin-top:26px;align-items:start}.bk{position:sticky;top:16px;text-align:center}.pail{position:relative;width:min(400px,100%);margin:auto;aspect-ratio:878/875}.pail>img,.pail canvas{position:absolute;left:0;top:0;width:100%;height:100%}.pail canvas{width:120%;left:-10%;height:115%;max-width:none;pointer-events:none}.pail .p{height:auto;transform:scale(1.7);opacity:0;transition:transform .18s,opacity .1s}.pail .p.on{transform:none;opacity:1}.pail .lv{position:absolute;background:linear-gradient(#a8dcfa 0 4px,var(--water) 4px);transition:height .5s}
+.bk .sum{margin-top:clamp(40px,5vw,62px);position:relative;font-weight:700}.bk .sum b{font-size:34px;font-variant-numeric:tabular-nums}
+.h{list-style:none;padding:0;border-top:2px solid var(--ink)}.h li{border-bottom:2px solid var(--ink);padding:12px 0}.h .l{display:flex;align-items:center;gap:12px}.h .l>label{display:flex;align-items:center;gap:12px;flex:1;font-weight:900;cursor:pointer;min-height:44px;line-height:1.4}.h input[type=checkbox],.st input{appearance:none;-webkit-appearance:none;flex:none;width:30px;height:30px;margin:0;border:3px solid var(--board);border-radius:6px;background:#fff;cursor:pointer}.h input:checked,.st input:checked{background:var(--board) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffde3c' stroke-width='4'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E")}
+.yen{flex:none;font-weight:700;font-size:15px}.yen input{width:92px;min-height:44px;font:700 17px "Zen Kaku Gothic New",sans-serif;text-align:right;border:2px solid var(--line);border-radius:6px;padding:4px 8px;background:#fff;color:var(--ink)}
+details{margin-left:42px}summary{cursor:pointer;font-size:15px;font-weight:700;color:var(--red);padding:4px 0}details p{font-size:16px;line-height:1.75;padding:2px 0 8px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:8px 26px;border:0;border-radius:6px;background:var(--sun);color:var(--ink);font:900 17px "Zen Kaku Gothic New",sans-serif;box-shadow:0 5px 0 #c79a00;cursor:pointer;margin-top:22px}
+.st{list-style:none;padding:0;margin-top:28px;display:grid;gap:34px}.st>li{display:grid;grid-template-columns:4fr 7fr;gap:clamp(18px,3vw,36px);align-items:start}.st img{width:100%;height:auto;border-radius:6px}.st label{display:flex;gap:12px;align-items:flex-start;padding:7px 0;cursor:pointer;line-height:1.6}.st h3{margin-bottom:6px}.st .no{color:var(--red)}
+.end{background:var(--board);color:var(--chalk);border-top:16px solid var(--wood)}.end .big{font-size:clamp(23px,3vw,32px);margin-top:16px}.end p{margin-top:10px;max-width:40em}
+@media(max-width:820px){.hero .in,.calc,.holes,.st>li{grid-template-columns:1fr}.hero .in{gap:0}.ans,.bk{position:static}.pail{width:min(300px,82%)}}
+@media(max-width:420px){.h .l{flex-wrap:wrap}.yen{margin-left:42px}}
+@media(prefers-reduced-motion:reduce){.pail .p,.pail .lv,.lane i::before{transition:none}}
+header{background:var(--deep);color:var(--chalk);padding:0 max(5vw,18px)}header .in{display:flex;align-items:center;gap:6px 20px;min-height:58px;flex-wrap:wrap}header a{color:inherit;text-decoration:none;font-weight:700;font-size:15px;padding:10px 0}header .name{display:flex;align-items:center;gap:10px;font-weight:900;font-size:16px;margin-right:auto}header img{width:36px;height:36px}header a:hover{text-decoration:underline}
+footer{background:var(--deep);color:#dfe9e3;font-size:14px;padding:34px max(5vw,18px)}.go{background:var(--sun);text-align:center}.go a{display:inline-flex;align-items:center;min-height:52px;padding:8px 26px;margin-top:20px;border-radius:6px;background:var(--red);color:#fff;font-weight:900;font-size:17px;text-decoration:none;box-shadow:0 5px 0 #7d1010}[hidden]{display:none!important}.seg{border:0;padding:0;margin:0}.seg legend{font-weight:900;font-size:19px;padding:0;margin-bottom:10px}.seg>div,.pick{display:flex;flex-wrap:wrap;gap:8px}
+.seg button,.pick button{min-height:46px;padding:6px 16px;border:2px solid var(--board);border-radius:6px;background:#fff;color:var(--board);font:700 16px/1.3 "Zen Kaku Gothic New",sans-serif;cursor:pointer}.seg button[aria-pressed=true],.pick button[aria-pressed=true]{background:var(--board);color:#fff}
+.ph{font-size:24px;border-left:12px solid var(--board);padding-left:12px;margin:34px 0 4px}.ph.b{border-color:#f0bf14}.ph.c{border-color:var(--red)}.calc>div>.ph:first-child{margin-top:0}
+.row label,.row .l2{align-items:center}.row .num{flex:none;font-weight:700;white-space:nowrap}.row .num input{width:92px;min-height:44px;font:700 19px "Zen Kaku Gothic New",sans-serif;text-align:right;border:2px solid var(--line);border-radius:6px;padding:4px 8px;background:#fff;color:var(--ink)}.row .t{display:flex;justify-content:space-between;align-items:center;gap:12px}.row .t label{display:block}
+.pick{margin-top:8px}.ck{display:flex;gap:12px;align-items:center;font-weight:700;padding:12px 0;cursor:pointer}.ck input{appearance:none;-webkit-appearance:none;flex:none;width:30px;height:30px;margin:0;border:3px solid var(--board);border-radius:6px;background:#fff}.ck input:checked{background:var(--board) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffde3c' stroke-width='4'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E")}
+.acts{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:8px}.lnk{margin-top:22px;border:0;background:none;color:var(--red);font:700 16px "Zen Kaku Gothic New",sans-serif;text-decoration:underline;min-height:44px;cursor:pointer}
+.brk{font-weight:700;font-size:16px;margin-top:4px}.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;font-weight:700;margin-top:14px}.key i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;background:var(--board)}.key .g{background:#f0bf14}.key .r{height:4px;vertical-align:4px;background:var(--red)}
+.ch{position:relative;height:250px;margin-top:10px;border-bottom:3px solid var(--ink);display:flex;align-items:flex-end;touch-action:pan-y;cursor:crosshair}.ch .c{flex:1;height:100%;position:relative}.ch .c i{position:absolute;left:0;right:clamp(0px,12%,2px);bottom:0}.ch .c.use{background:#fbeae8}.ch .c.hold{background:#fdf6d9}.ch .c.on{background:#cfe0d8}.ch svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.ch .gl{position:absolute;left:0;right:0;border-top:1px dashed #9fb2a9;font-size:12px;line-height:1.2;color:#41534a;pointer-events:none}
+.ax{display:flex;font-size:13px;font-weight:700;line-height:1.3;margin-top:4px}.ax span{text-align:center;overflow:hidden;white-space:nowrap}
+.tip{margin-top:10px;min-height:3.4em;font-size:15px;line-height:1.7;font-weight:700;font-variant-numeric:tabular-nums}
+.out{border-top:2px solid var(--ink);margin-top:10px}.out div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-weight:700;font-size:16px;line-height:1.5}.out b{flex:none;font-size:19px;font-variant-numeric:tabular-nums}#nisa:empty{display:none}
+.tb{margin:34px 0 0}.tb summary{font-size:17px;min-height:44px}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}th,td{padding:7px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{background:var(--board);color:#fff}
+.bar2{display:none}@media(max-width:820px){.bar2{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:4;background:var(--deep);color:var(--chalk);padding:8px 18px;justify-content:space-between;align-items:center;gap:12px;font-weight:700;font-size:14px;line-height:1.4}.bar2 b{color:var(--sun);font-size:26px;flex:none}body{padding-bottom:58px}}@media(max-width:420px){.ans{padding:16px}.row .num input{width:80px}}
+</style></head><body>
+<header><div class="in"><a class="name" href="./"><img src="img/icon.png" alt="">4児パパゆるFIRE研究所</a><a href="./">ホームに戻る</a></div></header><section class="band hero"><div class="in"><div class="t"><h1><span>貯めて、置いて、</span><span>使うまで。</span></h1><p>今ある元本から始めて、積み立て、ほったらかし、取り崩しまでを1本のグラフで見られます。それぞれ80年先まで計算できます。</p></div><img src="img/7/f5.webp" alt="" width="330" height="420"></div></section>
+<section class="band sim"><div class="in">
+<fieldset class="seg"><legend>何を知りたいですか？</legend><div id="want"></div></fieldset>
+<div class="calc"><div>
+<h2 class="ph a">貯める</h2><div id="g1"></div>
+<h2 class="ph b">置いておく</h2><div id="g2"></div>
+<h2 class="ph c">使う</h2><div id="g3"></div>
+<div class="acts"><button class="btn" id="me">4児パパの数字を入れる</button><button class="lnk" id="rs">最初に戻す</button></div>
+</div>
+<div class="ans" id="ans"><div class="m" id="q"></div><div class="v big" id="v"></div><p class="brk" id="brk"></p>
+<div class="key"><span><i></i>入れたお金</span><span><i class="g"></i>増えた分</span><span id="kd"><i class="r"></i>30％下がった場合</span></div>
+<div class="ch" id="ch"></div><div class="ax" id="ax"></div><div class="tip" id="tip"></div>
+<div class="out" id="out"></div><p class="msg" id="nisa"></p></div></div>
+<details class="tb"><summary>1年ごとの表を見る</summary><div class="tw"><table><thead><tr><th>年目</th><th>時期</th><th>入れたお金</th><th>増えた分</th><th>合計</th><th>その年に使った額</th></tr></thead><tbody id="tb"></tbody></table></div></details>
+<p class="fine">毎年ずっと同じ年利で増えたと仮定した計算で、将来を約束するものではありません。実際は上がる年も下がる年もあります。税金と手数料は入れていません。物価は「今の価値」の行だけに入れています。毎月の複利で、年利9％なら1年でちょうど9％増える計算です。</p>
+</div></section>
+<div class="bar2" id="bar2" aria-hidden="true"><span id="bq"></span><b class="big" id="bv"></b></div>
+
+<section class="band go"><div class="in"><h2>5年で1000万円を目指すなら</h2><a href="plan.html">わが家の計画表へ</a></div></section>
+<footer><div class="in"><p>このサイトは、個人の体験と考えを紹介するものです。特定の商品をすすめるものではありません。投資には元本割れの可能性があります。最後の判断は、ご自身でお願いします。</p><p>© 4児パパゆるFIRE研究所</p></div></footer>
+<script>{const $=i=>document.getElementById(i),KEY="yfire_sim",DEF={want:"end",p:100,m:3,y:20,r:9,goal:2000,h:0,u:30,ur:9,mode:"rate",wr:5.5,wa:10,drop:false,use:true};let S={...DEF};try{const o=JSON.parse(localStorage[KEY]||"{}");for(const k in DEF)if(typeof o[k]==typeof DEF[k])S[k]=o[k]}catch(e){}
+const n=v=>Math.round(v).toLocaleString("ja-JP"),yen=v=>{v=Math.round(v);if(v>=1e8)return`${(Math.floor(v/1e7)/10).toLocaleString("ja-JP")}兆円`;if(v>=1e6)return n(v/1e4)+"億円";return v>=10000?`${Math.floor(v/1e4)}億${v%1e4?n(v%1e4):""}万円`:n(v)+"万円"},f1=v=>(Math.round(v*10)/10).toLocaleString("ja-JP"),mo1=v=>v>=1000?yen(v):f1(v)+"万円",mi=r=>Math.pow(1+r/100,1/12)-1;
+const W=[["end","最後の金額"],["m","毎月の積立額"],["y","かかる年数"],["r","必要な年利"]];
+$("want").innerHTML=W.map(([k,t])=>`<button type="button" data-w="${k}">${t}</button>`).join("");
+const row=(k,t,a,b,c,u,s="",pk=[])=>`<div class="row" id="w_${k}"><div class="t"><label for="i_${k}">${t}</label><span class="num"><input id="i_${k}" type="number" inputmode="decimal" min="${a}" max="${b}" step="any"> ${u}</span></div>${s?`<small>${s}</small>`:""}<input type="range" id="s_${k}" min="${a}" max="${b}" step="${c}" aria-label="${t}">${pk.length?`<div class="pick">${pk.map(x=>[].concat(x)).map(([v,l])=>`<button type="button" data-k="${k}" data-v="${v}">${l||v+u}</button>`).join("")}</div>`:""}</div>`;
+const rate=(k,t)=>`<div class="row" id="w_${k}"><div class="t"><label for="i_${k}">${t}</label><span class="num"><input id="i_${k}" type="number" inputmode="decimal" min="0" max="30" step="any"> ％</span></div><div class="pick">${[9,10.5,12].map(v=>`<button type="button" data-k="${k}" data-v="${v}">${v}％</button>`).join("")}</div></div>`;
+$("g1").innerHTML=row("p","今ある元本",0,5000,10,"万円")+row("m","毎月の積立額",0,30,.5,"万円","0円にすると、元本だけをほったらかす計算になります。",[[0,"0円でほったらかし"]])+row("y","運用する年数",1,80,1,"年","",[10,30,50,70,80])+rate("r","年利（仮の数字）")+row("goal","目標の金額",100,20000,100,"万円");
+$("g2").innerHTML=row("h","積み立てをやめて、置いておく年数",0,80,1,"年","コーストFIREの考え方です。使わないなら0のままで大丈夫です。");
+$("g3").innerHTML=`<label class="ck"><input type="checkbox" id="use">取り崩しも計算する</label><div id="ub"><div class="pick" id="mode"><button type="button" data-m="rate">毎年、残りの◯％を使う</button><button type="button" data-m="amt">毎月、決まった額を使う</button></div>`+`<div class="row" id="w_wr"><div class="t"><label for="i_wr">1年に使う割合</label><span class="num"><input id="i_wr" type="number" inputmode="decimal" min="0" max="30" step="any"> ％</span></div><div class="pick">${[4,5.5].map(v=>`<button type="button" data-k="wr" data-v="${v}">${v}％</button>`).join("")}</div></div>`+row("wa","毎月使う額",0,100,1,"万円")+row("u","使う年数",1,80,1,"年")+rate("ur","使っている間の年利（仮の数字）")+`<label class="ck"><input type="checkbox" id="drop">使い始めの年に、30％下がったら？</label></div>`;
+const NUM=["p","m","y","r","goal","h","u","ur","wr","wa"],INT=["y","h","u"];
+NUM.forEach(k=>{const i=$("i_"+k),s=$("s_"+k),lo=+i.min,hi=+i.max;i.oninput=()=>{let v=parseFloat(i.value);if(!isFinite(v))return;v=Math.min(hi,Math.max(lo,v));if(INT.includes(k))v=Math.round(v);S[k]=v;calc(i)};i.onblur=()=>calc();if(s)s.oninput=()=>{S[k]=+s.value;calc()}});
+document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{S[b.dataset.k]=+b.dataset.v;calc()});document.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{S.want=b.dataset.w;calc()});document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;calc()});
+$("use").onchange=e=>{S.use=e.target.checked;calc()};$("drop").onchange=e=>{S.drop=e.target.checked;calc()};$("rs").onclick=()=>{S={...DEF};calc()};$("me").onclick=()=>{S={...DEF,p:1382,m:3,y:10};calc()};
+// 月末に積み立てて、毎月の複利で増やす
+function fv(p,m,mo,r){const i=mi(r),g=Math.pow(1+i,mo);return p*g+(i?m*(g-1)/i:m*mo)}
+function bis(f,lo,hi){for(let k=0;k<80;k++){const x=(lo+hi)/2;f(x)?hi=x:lo=x}return hi}
+function solve(){const G=S.goal;let {m,y,r}=S,mo=y*12,ok=true;
+ if(S.want=="m"){m=fv(S.p,0,mo,r)>=G?0:bis(x=>fv(S.p,x,mo,r)>=G,0,G)}
+ if(S.want=="y"){mo=0;while(mo<1200&&fv(S.p,m,mo,r)<G)mo++;ok=fv(S.p,m,mo,r)>=G}
+ if(S.want=="r"){if(fv(S.p,m,mo,0)>=G)r=0;else if(fv(S.p,m,mo,100)<G)ok=false;else r=bis(x=>fv(S.p,m,mo,x)>=G,0,100)}
+ return{m,mo,r,ok}}
+function run(q,drop){let b=S.p,c=S.p,total=0,out=null;const rows=[{b,c,k:"s",u:0}];const step=(months,k)=>{const i=mi(k=="use"?S.ur:q.r);let u=0;
+  for(let j=1;j<=months;j++){if(k=="use"&&(j-1)%12==0){u=0;if(drop&&j==1)b*=.7;step.d=S.mode=="rate"?b*S.wr/1200:S.wa;}
+   if(k=="use"){const w=Math.min(b,step.d);c-=b>0?c*w/b:0;b-=w;u+=w;total+=w;if(b<=1e-6&&out==null&&w<step.d-1e-9)out=j-1}
+   b*=1+i;if(k=="add"){b+=q.m;c+=q.m}
+   if(j%12==0||j==months)rows.push({b,c,k,u})}};
+ step(q.mo,"add");const peakAdd=b,put=c;step(S.h*12,"hold");const peak=b;if(S.use)step(S.u*12,"use");return{rows,peakAdd,put,peak,end:b,total,out}}
+const ym=k=>(k>=12?Math.floor(k/12)+"年":"")+(k%12||k<12?k%12+"か月":"");let last;
+function calc(skip){const q=solve();
+ NUM.forEach(k=>{const i=$("i_"+k),s=$("s_"+k);if(i!==skip)i.value=S[k];if(s)s.value=S[k]});
+ document.querySelectorAll("[data-w]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.w==S.want));document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==S.mode));document.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v==S[b.dataset.k]));
+ ["m","y","r"].forEach(k=>$("w_"+k).hidden=S.want==k);$("w_goal").hidden=S.want=="end";$("use").checked=S.use;$("drop").checked=S.drop;$("ub").hidden=!S.use;$("w_wr").hidden=S.mode!="rate";$("w_wa").hidden=S.mode=="rate";
+ try{localStorage[KEY]=JSON.stringify(S)}catch(e){}
+ const T={end:[`${S.y}年後の金額`,()=>yen(R.peakAdd)],m:[`${S.y}年で${yen(S.goal)}にするには、毎月`,()=>f1(Math.ceil(q.m*10-1e-6)/10)+"万円"],y:[`${yen(S.goal)}になるまで`,()=>q.mo?ym(q.mo):"もう届いています"],r:[`${S.y}年で${yen(S.goal)}にするには、年利`,()=>(Math.ceil(q.r*100-1e-6)/100)+"％"]}[S.want];
+ if(!q.ok){$("q").textContent=$("bq").textContent=T[0];$("v").textContent=$("bv").textContent="届きません";$("brk").textContent="元本か毎月の積立額を増やしてみてください。";["ch","ax","tip","out","nisa","tb"].forEach(i=>$(i).innerHTML="");last=null;return}
+ const R=run(q,false),X=S.use&&S.drop?run(q,true):null;last={R,X,q};
+ $("q").textContent=$("bq").textContent=T[0];$("v").textContent=$("bv").textContent=T[1]();
+ $("brk").textContent=`元本 ${yen(S.p)}＋積立 ${yen(R.put-S.p)}＋増えた分 ${yen(R.peakAdd-R.put)}`;
+ const M=Math.max(...R.rows.map(r=>r.b),1),pw=10**Math.floor(Math.log10(M)),st=[1,2,5,10].map(x=>x*pw/2).find(x=>M/x<=4)||pw*5,top=M*1.06;let gl="";for(let v=st;v<top;v+=st)gl+=`<div class="gl" style="bottom:${v/top*100}%">${yen(v)}</div>`;
+ $("ch").innerHTML=R.rows.map((r,i)=>`<div class="c ${r.k}" data-n="${i}"><i style="height:${r.b/top*100}%;background:linear-gradient(0deg,var(--board) ${r.b?Math.min(100,Math.max(0,r.c/r.b*100)):0}%,#f0bf14 0)"></i></div>`).join("")+gl;
+ if(X){const N=X.rows.length,k0=X.rows.findIndex(r=>r.k=="use")-1,d=X.rows.map((r,i)=>i<k0?"":`${i==k0?"M":"L"}${(i+.5)/N*100} ${100-r.b/top*100}`).join("");$("ch").insertAdjacentHTML("beforeend",`<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#c3201d" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>`)}$("kd").hidden=!X;
+ const cnt=k=>R.rows.filter(r=>r.k==k).length;$("ax").innerHTML=[[S.m||S.want=="m"?"貯める":"ほったらかし",cnt("add")+1],["置く",cnt("hold")],["使う",cnt("use")]].filter(x=>x[1]).map(([t,c])=>`<span style="flex:${c}">${c/R.rows.length>.09?t:""}</span>`).join("");
+ const o=[["物価が毎年2％上がった場合の、今の価値",yen(R.peakAdd/1.02**(q.mo/12))]];if(S.h)o.push([`${S.h}年置いたあと`,yen(R.peak)]);if(S.use){const f=R.rows.find(r=>r.k=="use"),L=R.rows.length-1;
+  if(S.mode=="rate"){o.push(["使い始めの年の、毎月の額",mo1(R.peak*S.wr/1200)]);o.push([`${S.u}年目の、毎月の額`,mo1(R.rows[L].u/12)])}
+  else o.push([R.out!=null?"お金がなくなるまで":`${S.u}年間、毎月${f1(S.wa)}万円`,R.out!=null?ym(R.out):"使い切りません"]);
+  o.push([`${S.u}年で使える合計`,yen(R.total)]);o.push([`${S.u}年後に残るお金`,yen(R.end)]);
+  if(X){o.push(["30％下がった場合に残るお金",yen(X.end)]);if(X.out!=null)o.push(["30％下がった場合、なくなるまで",ym(X.out)])}}
+ $("out").innerHTML=o.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join("");
+ const nm=[];if(q.m>30)nm.push("毎月30万円をこえる分は、新NISAの1年の枠（360万円）に入りません。");if(R.put>1800)nm.push("入れたお金が1800万円をこえるので、新NISAの枠には全部入りません。");$("nisa").textContent=nm.join("");
+ let yy=0;$("tb").innerHTML=R.rows.map((r,i)=>`<tr><td>${i}</td><td>${{s:"スタート",add:"貯める",hold:"置く",use:"使う"}[r.k]}</td><td>${yen(r.c)}</td><td>${yen(r.b-r.c)}</td><td>${yen(r.b)}</td><td>${r.k=="use"?yen(r.u):"－"}</td></tr>`).join("");tip(R.rows.filter(r=>r.k=="s"||r.k=="add").length-1)}
+function tip(i){if(!last)return;const r=last.R.rows[i],x=last.X&&r.k=="use"?last.X.rows[i]:null;document.querySelectorAll(".ch .c").forEach((e,j)=>e.classList.toggle("on",j==i));$("tip").innerHTML=`${i?i+"年目":"スタート"}　合計 ${yen(r.b)}<br>入れたお金 ${yen(r.c)}　増えた分 ${yen(r.b-r.c)}${r.k=="use"?`<br>この年に使った額 ${yen(r.u)}`:""}${x?`<br>30％下がった場合 ${yen(x.b)}`:""}`}
+const mv=e=>{const b=$("ch").getBoundingClientRect(),N=last&&last.R.rows.length;if(N)tip(Math.min(N-1,Math.max(0,Math.floor((e.clientX-b.left)/b.width*N))))};$("ch").onpointermove=mv;$("ch").onpointerdown=mv;
+calc();
+}</script></body></html>

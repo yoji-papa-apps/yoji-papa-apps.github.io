@@ -30,6 +30,7 @@ a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .goal small{font-size:14px}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:30px}
 .cards a{text-decoration:none}.cards img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#dfe6e2}.cards b{display:block;margin-top:12px;font-size:18px;line-height:1.5;font-weight:900}.cards a:hover b{text-decoration:underline}.cards span{font-size:15px}
+.try{background:#eaf2ee}.try .cards{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:620px){.try .cards{grid-template-columns:1fr}}
 .lead{margin-top:10px;max-width:42em}
 .moshi{background-color:var(--red);background-image:radial-gradient(#e8b98a 17%,transparent 18%);background-size:44px 44px;color:#fff}
 .moshi .in{background:var(--red);padding:clamp(24px,4vw,52px);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(22px,4vw,48px);align-items:center}
@@ -60,7 +61,7 @@ footer{background:var(--deep);color:#dfe9e3;font-size:14px;padding:34px max(5vw,
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
 </style></head><body>
 <header><div class="in"><a class="name" href="#top"><img src="img/icon.png" alt="">4児パパゆるFIRE研究所</a>
-<nav aria-label="メニュー"><a href="#start">はじめての方へ</a><a href="#moshimo">もしもシリーズ</a><a href="#app">アプリ</a><a href="#me">自己紹介</a></nav></div></header>
+<nav aria-label="メニュー"><a href="#start">はじめての方へ</a><a href="#try">計算する</a><a href="#moshimo">もしもシリーズ</a><a href="#app">アプリ</a><a href="#me">自己紹介</a></nav></div></header>
 <main id="top">
 <section class="band hero"><div class="in"><div class="txt">
 <h1><span>4人の子育てを</span><span>しながら、</span><span>10年で3000万円に</span><span>挑戦中。</span></h1>
@@ -74,6 +75,8 @@ footer{background:var(--deep);color:#dfe9e3;font-size:14px;padding:34px max(5vw,
 <div class="stage"><div class="note" id="note"><div class="d" id="nd"></div><div class="v big" id="nv"></div><div class="s" id="ns"></div><p id="nt"></p></div>
 <div class="plot" id="plot" role="img" aria-label="2021年3月から2026年11月までの投資資産のグラフ。元本940万円、評価額1382万円まで増え、2031年3月の目標3000万円へ向かっています"><div class="grid" style="bottom:31%"><span>1000万円</span></div><div class="grid" style="bottom:62%"><span>2000万円</span></div><div class="grid goal3" style="bottom:93%"><span>目標 3000万円</span></div><svg class="dash" id="dash" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="dp"/></svg></div></div>
 <div class="years" id="years"></div><p class="fine">月末の数字です。2021年10月までは、入れたお金だけの記録です。点線は目標までの道で、増え方の予想ではありません。</p></div></section>
+
+<section class="band try" id="try"><div class="in"><h2><span>自分の数字で、</span><span>ためしてみる</span></h2><div class="cards"><a href="sim.html"><img src="img/7/s5.webp" alt="" width="800" height="450"><b>投資シミュレーション</b><span>元本、積み立て、取り崩しまで。80年先まで計算できます。</span></a><a href="plan.html"><img src="img/7/s1.webp" alt="" width="800" height="450"><b>5年で1000万円 わが家の計画表</b><span>毎月いくら必要かと、次にやることが分かります。</span></a></div></div></section>
 
 <section class="band" id="start"><div class="in"><h2>はじめての方は、この3本から</h2><div class="cards" id="first"></div></div></section>
 
