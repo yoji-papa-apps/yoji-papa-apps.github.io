@@ -42,6 +42,7 @@ footer{background:var(--deep);color:#dfe9e3;font-size:14px;padding:34px max(5vw,
 .out{border-top:2px solid var(--ink);margin-top:10px}.out div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-weight:700;font-size:16px;line-height:1.5}.out b{flex:none;font-size:19px;font-variant-numeric:tabular-nums}#nisa:empty{display:none}
 .tb{margin:34px 0 0}.tb summary{font-size:17px;min-height:44px}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}th,td{padding:7px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{background:var(--board);color:#fff}
 .bar2{display:none}@media(max-width:820px){.bar2{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:4;background:var(--deep);color:var(--chalk);padding:8px 18px;justify-content:space-between;align-items:center;gap:12px;font-weight:700;font-size:14px;line-height:1.4}.bar2 b{color:var(--sun);font-size:26px;flex:none}body{padding-bottom:58px}}@media(max-width:420px){.ans{padding:16px}.row .num input{width:80px}}
+td small{display:block;font-size:13px;line-height:1.4;color:#41534a}td b{font-size:16px}td:first-child,th:first-child{text-align:left}tr.hold td{background:#fdf6d9}tr.use td{background:#fbeae8}@media(max-width:420px){th,td{padding:7px 8px;font-size:14px}}
 </style></head><body>
 <header><div class="in"><a class="name" href="./"><img src="img/icon.png" alt="">4児パパゆるFIRE研究所</a><a href="./">ホームに戻る</a></div></header><section class="band hero"><div class="in"><div class="t"><h1><span>貯めて、</span><span>ほったらかして、</span><span>使うまで。</span></h1><p>今ある元本から始めて、積み立てる、ほったらかす、取り崩すまでを1本のグラフで見られます。それぞれ80年先まで計算できます。</p></div><img src="img/7/f5.webp" alt="" width="330" height="420"></div></section>
 <section class="band sim"><div class="in">
@@ -56,7 +57,7 @@ footer{background:var(--deep);color:#dfe9e3;font-size:14px;padding:34px max(5vw,
 <div class="key"><span><i></i>入れたお金</span><span><i class="g"></i>増えた分</span><span id="kd"><i class="r"></i>30％下がった場合</span></div>
 <div class="ch" id="ch"></div><div class="ax" id="ax"></div><div class="tip" id="tip"></div>
 <div class="out" id="out"></div><p class="msg" id="nisa"></p></div></div>
-<details class="tb"><summary>1年ごとの表を見る</summary><div class="tw"><table><thead><tr><th>年目</th><th>時期</th><th>入れたお金</th><th>増えた分</th><th>合計</th><th>その年に使った額</th></tr></thead><tbody id="tb"></tbody></table></div></details>
+<details class="tb"><summary>1年ごとの表を見る</summary><div class="tw"><table><thead><tr><th>年</th><th>その年に使える額</th><th>合計</th><th>入れたお金</th><th>増えた分</th></tr></thead><tbody id="tb"></tbody></table></div></details>
 <p class="fine">毎年ずっと同じ年利で増えたと仮定した計算で、将来を約束するものではありません。実際は上がる年も下がる年もあります。税金と手数料は入れていません。物価は「今の価値」の行だけに入れています。毎月の複利で、年利9％なら1年でちょうど9％増える計算です。</p>
 </div></section>
 <div class="bar2" id="bar2" aria-hidden="true"><span id="bq"></span><b class="big" id="bv"></b></div>
@@ -112,8 +113,8 @@ function calc(skip){const q=solve();
   if(X){o.push(["30％下がった場合に残るお金",yen(X.end)]);if(X.out!=null)o.push(["30％下がった場合、なくなるまで",ym(X.out)])}}
  $("out").innerHTML=o.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join("");
  const nm=[];if(q.m>30)nm.push("毎月30万円をこえる分は、新NISAの1年の枠（360万円）に入りません。");if(R.put>1800)nm.push("入れたお金が1800万円をこえるので、新NISAの枠には全部入りません。");$("nisa").textContent=nm.join("");
- let yy=0;$("tb").innerHTML=R.rows.map((r,i)=>`<tr><td>${i}</td><td>${{s:"スタート",add:"貯める",hold:"ほったらかす",use:"使う"}[r.k]}</td><td>${yen(r.c)}</td><td>${yen(r.b-r.c)}</td><td>${yen(r.b)}</td><td>${r.k=="use"?yen(r.u):"－"}</td></tr>`).join("");tip(R.rows.filter(r=>r.k=="s"||r.k=="add").length-1)}
-function tip(i){if(!last)return;const r=last.R.rows[i],x=last.X&&r.k=="use"?last.X.rows[i]:null;document.querySelectorAll(".ch .c").forEach((e,j)=>e.classList.toggle("on",j==i));$("tip").innerHTML=`${i?i+"年目":"スタート"}　合計 ${yen(r.b)}<br>入れたお金 ${yen(r.c)}　増えた分 ${yen(r.b-r.c)}${r.k=="use"?`<br>この年に使った額 ${yen(r.u)}`:""}${x?`<br>30％下がった場合 ${yen(x.b)}`:""}`}
+ let yy=0;$("tb").innerHTML=R.rows.map((r,i)=>`<tr class="${r.k}"><td>${i?i+"年目":"いま"}<small>${{s:"",add:S.m||S.want=="m"?"貯める":"ほったらかす",hold:"ほったらかす",use:"使う"}[r.k]}</small></td><td>${r.k=="use"?`<b>月 ${mo1(r.u/12)}</b><small>年 ${yen(r.u)}</small>`:"－"}</td><td>${yen(r.b)}</td><td>${yen(r.c)}</td><td>${yen(r.b-r.c)}</td></tr>`).join("");tip(R.rows.filter(r=>r.k=="s"||r.k=="add").length-1)}
+function tip(i){if(!last)return;const r=last.R.rows[i],x=last.X&&r.k=="use"?last.X.rows[i]:null;document.querySelectorAll(".ch .c").forEach((e,j)=>e.classList.toggle("on",j==i));$("tip").innerHTML=`${i?i+"年目":"スタート"}　合計 ${yen(r.b)}<br>入れたお金 ${yen(r.c)}　増えた分 ${yen(r.b-r.c)}${r.k=="use"?`<br>この年に使える額 月${mo1(r.u/12)}（年${yen(r.u)}）`:""}${x?`<br>30％下がった場合 ${yen(x.b)}`:""}`}
 const mv=e=>{const b=$("ch").getBoundingClientRect(),N=last&&last.R.rows.length;if(N)tip(Math.min(N-1,Math.max(0,Math.floor((e.clientX-b.left)/b.width*N))))};$("ch").onpointermove=mv;$("ch").onpointerdown=mv;
 calc();
 }</script></body></html>
