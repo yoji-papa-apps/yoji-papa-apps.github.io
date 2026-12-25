@@ -52,7 +52,7 @@ td small{display:block;font-size:13px;line-height:1.4;color:#41534a}td b{font-si
 <h2 class="ph a">貯める</h2><div id="g1"></div>
 <h2 class="ph b">ほったらかす</h2><div id="g2"></div>
 <h2 class="ph c">使う</h2><div id="g3"></div>
-<div class="acts"><button class="btn" id="me">4児パパの数字を入れる</button><button class="lnk" id="rs">最初に戻す</button></div>
+<div class="acts"><button class="lnk" id="rs">最初に戻す</button></div>
 </div>
 <div class="ans" id="ans"><div class="m" id="q"></div><div class="v big" id="v"></div><p class="brk" id="brk"></p>
 <div class="key"><span><i></i>入れたお金</span><span><i class="g"></i>増えた分</span><span id="kd"><i class="r"></i>30％下がった場合</span></div>
@@ -77,7 +77,7 @@ $("g3").innerHTML=`<label class="ck"><input type="checkbox" id="use">取り崩�
 const NUM=["p","m","y","r","goal","h","u","ur","wr","wa"],INT=["y","h","u"];
 NUM.forEach(k=>{const i=$("i_"+k),s=$("s_"+k),lo=+i.min,hi=+i.max;i.oninput=()=>{let v=parseFloat(i.value);if(!isFinite(v))return;v=Math.min(hi,Math.max(lo,v));if(INT.includes(k))v=Math.round(v);S[k]=v;calc(i)};i.onblur=()=>calc();if(s)s.oninput=()=>{S[k]=+s.value;calc()}});
 document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{S[b.dataset.k]=+b.dataset.v;calc()});document.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{S.want=b.dataset.w;calc()});document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;calc()});
-$("use").onchange=e=>{S.use=e.target.checked;calc()};$("drop").onchange=e=>{S.drop=e.target.checked;calc()};$("rs").onclick=()=>{S={...DEF};calc()};$("me").onclick=()=>{S={...DEF,p:1382,m:3,y:10};calc()};
+$("use").onchange=e=>{S.use=e.target.checked;calc()};$("drop").onchange=e=>{S.drop=e.target.checked;calc()};$("rs").onclick=()=>{S={...DEF};calc()};
 // 月末に積み立てて、毎月の複利で増やす
 function fv(p,m,mo,r){const i=mi(r),g=Math.pow(1+i,mo);return p*g+(i?m*(g-1)/i:m*mo)}
 function bis(f,lo,hi){for(let k=0;k<80;k++){const x=(lo+hi)/2;f(x)?hi=x:lo=x}return hi}
