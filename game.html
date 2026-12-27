@@ -322,7 +322,7 @@ const T_M=(h,c)=>Math.round(h*12.5+c*6.4),T_K=(h,c)=>Math.round(h*1.8+c*.9),T_V=
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const mon=v=>{const a=Math.abs(v);return a<1&&a>0?`${n(a*1e4)}円`:a<10&&a%1?`${Math.round(a*10)/10}万円`:yen(a)},sg=v=>v<0?"−":"＋";
 const CPUS=["chuukan","mama","shinjin","obaa","chuugaku"],KEY="yfire_game2",cimg=(c,m="wave")=>`img/5hon/chara/${c}_${m}.webp`;
-const FORM="";                                                    // 感想フォームのURL。空の間は、感想のボタンを出さない
+const FORM="https://docs.google.com/forms/d/e/1FAIpQLSdKAOrpuxO09QBS5Jdtvg5KKOvM-gtluInvmyTyyhU0Nvre6A/viewform"; // 感想フォーム（答えは toshiさんのGoogleフォームに届く）
 let LVS={...LV0},N=4,P=1,KID_=0,TRIP_=0,FAST=0,WIDE=0,MP="m",tl=[],waited=1,S=null,seats=[],cur=null,hold=null;const AUTO=/^#auto/.test(location.hash)&&location.hostname=="localhost"?+location.hash.slice(5)||1:0,st={v:0,think:0};
 try{const o=JSON.parse(localStorage.yfire_set||"{}");if(o.N>=1&&o.N<=4&&o.P>=1&&o.P<=o.N){N=o.N;P=o.P}KID_=o.KID_?1:0;TRIP_=o.TRIP_?1:0;FAST=o.FAST?1:0;for(const k in LVS)if([0,1,2,3].includes(o.LVS?.[k]))LVS[k]=o.LVS[k]}catch(e){}
 const keep=()=>{try{localStorage.yfire_set=JSON.stringify({N,P,KID_,TRIP_,FAST,LVS})}catch(e){}};
