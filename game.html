@@ -87,6 +87,7 @@ a.btn.fb{display:block;text-align:center;margin-bottom:10px}
 /* 5人・6人のとき */
 .tbw{overflow-x:auto}.tbw .tb th:first-child{position:sticky;left:0;background:#fff;z-index:1}@media(min-width:821px){.who.w6{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:820px){.ps{grid-template-columns:repeat(var(--m,4),minmax(0,1fr))}}
 @media(max-width:820px){#pn,#ph{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}#pn button,#ph button{padding-left:0;padding-right:0;min-width:0}}
+.pc{scrollbar-gutter:stable}.op{grid-auto-rows:max-content}.op button{height:auto}.op small ruby{white-space:nowrap}
 </style></head><body>
 <header><div class="in"><a class="name" href="./"><img src="img/icon.png" alt="">4児パパゆるFIRE研究所</a><a href="./">ホームに戻る</a></div></header><section class="band hero gh"><div class="in"><div class="t"><h1><span>めざせ！</span><span>ゆるFIRE</span></h1><p><b>最高の幸せを、めざせ。</b><br>0歳から65歳までを、ルーレットで進むお金のボードゲームです。生まれは選べません。でも、どう生きるかは選べます。キャラクターも赤ちゃんから始まって、年れいといっしょに育ちます。</p></div><img src="./img/game/island_s.webp" alt="炎の形をした、すごろくの島" width="900" height="960"></div></section>
 <section class="band"><div class="in" id="top"><p class="try">試作5版です。遊んで気づいたところから直していきます。</p>
@@ -414,7 +415,7 @@ const T_M=(h,c)=>Math.round(h*12.5+c*6.4),T_K=(h,c)=>Math.round(h*1.8+c*.9),T_V=
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const mon=v=>{const a=Math.abs(v);return a<1&&a>0?`${n(a*1e4)}円`:a<10&&a%1?`${Math.round(a*10)/10}万円`:yen(a)},sg=v=>v<0?"−":"＋";
 // v＝色違い（0がもとの色、1〜3）。絵の名前は 名前＋色（iro.py）
-const CPUS=["kozuka","mama","obaa","setsu","chuugaku","shinjin","chuukan"],KEY="yfire_game2",PAGE_={kozuka:1,setsu:1,chuugaku:2,mama:3,shinjin:3,chuukan:4,obaa:5},cimg=(c,v)=>`img/game/age/${c}${v||""}_${PAGE_[c]}_calm.webp`,ck=p=>p.ch+(p.cv||"");
+const CPUS=["kozuka","mama","obaa","setsu","chuugaku","shinjin","chuukan"],KEY="yfire_game2",PAGE_={kozuka:3,setsu:3,chuugaku:2,mama:3,shinjin:3,chuukan:4,obaa:5},cimg=(c,v)=>`img/game/age/${c}${v||""}_${PAGE_[c]}_calm.webp`,ck=p=>p.ch+(p.cv||"");
 // 年齢で育つ姿：0赤ちゃん 1子ども 2学生 3若者 4中年 5シニア（絵は age.py）
 const stg=p=>{if(GRE[p.ch])return 5;const a=p.k<0?0:old(p);return a<4?0:a<13?1:a<22?2:a<40?3:a<60?4:5},aimg=(p,m="calm",s=stg(p))=>GRE[p.ch]?`img/game/pt/g_${p.ch}_${{joy:"joy",wow:"wow"}[m]||"calm"}.webp`:`img/game/age/${ck(p)}_${s}_${m}.webp`,ak=p=>GRE[p.ch]?1.12:AGE[p.ch][stg(p)],GRW=["","子どもになった！","学生になった！","大人になった！","40代になった！","60代になった！"];
 const FORM="https://docs.google.com/forms/d/e/1FAIpQLSdKAOrpuxO09QBS5Jdtvg5KKOvM-gtluInvmyTyyhU0Nvre6A/viewform"; // 感想フォーム（答えは toshiさんのGoogleフォームに届く）
@@ -453,7 +454,10 @@ const RULE="合計点＝お金の点＋思い出＋（2つのうち、少ない�
 const stand=()=>sheet(`<div class="tx"><h2>みんなの成績</h2>${table()}<p class="sm">${RULE}</p></div>`);
 function info(p){sheet(`<div class="tx"><h2>${esc(p.nm)}</h2><p>生まれ：${p.k<0?"これから":U[p.k].t}</p><ul class="ch"><li>現金 ${p.cash<0?"−":""}${mon(p.cash)}</li><li>投資 ${mon(p.inv)}${p.fund?"（"+FUND[p.fund][0]+"）":""}</li><li>年収 ${p.pos<12?"まだなし":yen(income(p))}</li>${p.gm?`<li>次の勝負まで あと${(4-(p.gc||0)%4)%4+1}回</li>`:""}<li>生活費 月${mon(Math.round(cost(p)*10)/10)}</li><li>FIREライン ${yen(line(p))}</li><li>思い出 ${p.mem}</li><li>経済力 ${p.eco}</li><li>${fam(p)}</li></ul>${p.mar&&PTN[p.w]?`<p>結婚相手：${PTN[p.w].nm}（${PTN[p.w].job}）</p>`:""}<p>学んだこと：${p.law.length?p.law.map(k=>LAW[k].t).join("、"):"まだなし"}</p></div>`)}
 // ── 小窓 ──
-function show(h,c,lite){$("pc").innerHTML=h;$("pc").style.setProperty("--c",c||"");$("pop").className="pop"+(lite?" lite":"");$("pop").hidden=false;$("pc").scrollTop=0;$("pc").style.animation="none";void $("pc").offsetWidth;$("pc").style.animation=""}
+function show(h,c,lite){$("pc").innerHTML=h;$("pc").style.setProperty("--c",c||"");$("pop").className="pop"+(lite?" lite":"");$("pop").hidden=false;$("pc").scrollTop=0;$("pc").style.animation="none";void $("pc").offsetWidth;$("pc").style.animation="";fitOp();requestAnimationFrame(()=>{fitOp();setTimeout(fitOp,150)})}
+// 選ぶボタン：中の文字が折り返しても、枠が必ず文字より下まで来るようにする（ふりがなの分の計算ちがいを直す）
+function fitOp(){$("pop").querySelectorAll(".op button").forEach(b=>{b.style.minHeight="";const g=document.createRange();g.selectNodeContents(b);const r=b.getBoundingClientRect(),z=Math.max(g.getBoundingClientRect().bottom,...[...g.getClientRects()].map(x=>x.bottom));if(z+8>r.bottom)b.style.minHeight=Math.ceil(z-r.top+12)+"px"})}
+addEventListener("resize",()=>{if(!$("pop").hidden)fitOp()});document.fonts?.ready.then(()=>{if(!$("pop").hidden)fitOp()});
 const until=(sel,ms)=>new Promise(r=>{hold=r;$("pc").querySelectorAll(sel).forEach((b,i)=>b.onclick=()=>r(i));if(!AUTO)$("pc").querySelector(sel)?.focus({preventScroll:true});if(AUTO){st.think+=ms;st.v+=ms;setTimeout(()=>r(-1),ms/AUTO)}});
 const read=t=>1200+t.replace(/<[^>]*>/g,"").length*130,wt=ms=>{st.v+=ms;return wait(ms/(AUTO||1))},MOOD={p:"joy",u:"joy",f:"joy",m:"joy",k:"calm",n:"wow",d:"wow",c:"think",l:"point",g:"point",x:"joy",a:"joy",z:"calm",y:"wow"};
 const chip=(p,o)=>{const m={c:v=>[sg(v)+mon(v),v<0],m:v=>["思い出 "+(v<0?"−":"＋")+Math.abs(v),v<0],i:v=>[`年収 ${sg(v)}${mon(v)}`,v<0],l:v=>[`毎月の生活費 ${sg(v)}${mon(v)}`,v>0],e:v=>[`経済力 ＋${v}（毎月＋${v}万円）`],r:v=>["次は1回休み",1],v:v=>["受け取り "+yen(v)],y:v=>["年収 "+(v<0?"−":"")+yen(Math.abs(v)),v<0],a:()=>["もう1回まわせる"],g:v=>["ゴールの点 ＋"+v]};return o.map(([k,v])=>{const[t,r]=m[k](v);return`<li class="${r?"r":""}">${t}</li>`}).join("")};
