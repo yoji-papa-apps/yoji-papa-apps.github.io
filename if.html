@@ -2,7 +2,21 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>もしも日本のインフレが◯％だったら｜4児パパゆるFIRE研究所</title><meta name="description" content="将来のお金は、今のお金でいくら分なのか。日本の目標2％、戦後の日本、ハイパーインフレなどの「もしも」で計算できます。">
 <meta property="og:title" content="もしも日本のインフレが◯％だったら"><meta property="og:description" content="将来のお金は、今のお金でいくら分なのか。日本の目標2％、戦後の日本、ハイパーインフレなどの「もしも」で計算できます。"><meta property="og:type" content="website"><meta property="og:url" content="https://yoji-papa-apps.github.io/if.html"><meta property="og:image" content="https://yoji-papa-apps.github.io/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet"><style>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet"><script>// 電波が弱くても、絵をあきらめない。全部のページの頭に入る（publish.py の page と index.html）
+{const W=window,re=e=>{const s=e.getAttribute("src");if(s&&e.isConnected)e.src=s};
+addEventListener("error",ev=>{const e=ev.target;if(!e||e.tagName!="IMG"||!/^(\.\/)?img\//.test(e.getAttribute("src")||""))return;const n=e._n=(e._n||0)+1;if(n<60)setTimeout(()=>{if(e.complete&&!e.naturalWidth)re(e)},Math.min(20,1.5**n)*1000)},true);
+const wake=new Set;addEventListener("online",()=>{document.querySelectorAll("img").forEach(e=>{if(e.getAttribute("src")&&!e.naturalWidth)re(e)});for(const f of[...wake])f()});
+// 少しずつ受け取り、15秒なにも届かなければ、つなぎ直す
+const get=async(u,say)=>{const c=new AbortController;let t;const k=()=>{clearTimeout(t);t=setTimeout(()=>c.abort(),15000)};k();try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw 0;const all=+r.headers.get("content-length")||0,rd=r.body.getReader(),a=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;k();a.push(value);n+=value.length;if(all)say(Math.min(99,n/all*100|0))}return new Blob(a,{type:r.headers.get("content-type")||"image/webp"})}finally{clearTimeout(t)}};
+const done={};
+// 地図：まず小さな絵をすぐ出して、本物が届いたら取りかえる
+W.BG=(b,u,small)=>{if(b._u==u)return;b._u=u;const note=b.parentNode.querySelector(".ntw")||b.parentNode.appendChild(Object.assign(document.createElement("div"),{className:"ntw"}));
+const ok=()=>{if(b._u==u){b.style.backgroundImage=`url(${done[u]})`;note.hidden=true}};if(done[u])return ok();
+b.style.backgroundImage=small?`url(${small})`:"";note.hidden=true;const show=x=>{if(b._u==u&&!done[u]){note.textContent=x;note.hidden=false}};
+setTimeout(()=>{if(note.hidden)show("くわしい地図を読みこみ中。このまま遊べます")},1500);
+(async()=>{for(let n=0;!done[u];n++){try{const bl=await get(u,p=>show(`くわしい地図を読みこみ中 ${p}％。このまま遊べます`));const o=URL.createObjectURL(bl),i=new Image;i.src=o;await i.decode();done[u]=o;b._i=i}catch(e){show("電波が弱いようです。くわしい地図は、つながったら出ます");await new Promise(z=>{const f=()=>{wake.delete(f);clearTimeout(t);z()},t=setTimeout(f,Math.min(15,2+n*2)*1000);wake.add(f)})}}ok()})()};
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})}
+</script><style>
 :root{color-scheme:light;--board:#1c5442;--deep:#123a2e;--wood:#8a5230;--red:#c3201d;--sun:#ffde3c;--chalk:#fffdf4;--ink:#1b2a24;--line:#b9c8c0;--water:#2f9fe6}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}body{margin:0;background:#fff;color:var(--ink);font:500 17px/1.8 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul{margin:0}h1,h2,.big{font-family:"M PLUS 1p","Hiragino Sans",sans-serif;font-weight:900;line-height:1.3}h1 span,h2 span{display:inline-block}h1{font-size:clamp(32px,5vw,58px)}h2{font-size:clamp(25px,3.6vw,38px)}h3{font-size:20px;font-weight:900;line-height:1.5}
