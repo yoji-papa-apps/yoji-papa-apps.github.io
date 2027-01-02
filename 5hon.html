@@ -62,16 +62,18 @@ footer{background:var(--deep);color:#dfe9e3;font-size:14px;padding:34px max(5vw,
 .ta .say:before{display:none}
 .ny{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:20px 40px;align-items:center}.ny .say{background:#fff;color:var(--ink);border-radius:8px;padding:16px 22px;margin:0;border:0}.ny .say p{margin:0;font-weight:700;font-size:18px;line-height:1.9}.ny .say .by{font-size:14px;font-weight:900;background:none;padding:0;display:block}.ny .say .by a{color:var(--red)}.ny img{width:100%;height:auto}@media(max-width:760px){.ny{grid-template-columns:1fr}.ny img{width:min(340px,92%);margin:auto}}
 @media(min-width:761px){.ny .say{position:relative}.ny .say::before{display:none}.ny .say::after{content:"";position:absolute;inset:auto;left:100%;top:50%;right:auto;bottom:auto;width:0;height:0;margin:-12px 0 0;transform:none;border:12px solid transparent;border-left-color:#fff}}
+.rule{margin:16px 0 24px;max-width:46em}.rule p{margin:0 0 8px;font-size:17px;line-height:1.8}.rule b{font-weight:900;font-size:clamp(19px,2.4vw,24px);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}.rule .q{color:var(--sun);font-weight:900;font-size:18px;margin-top:12px}
+@media(max-width:560px){.rule .q{font-size:16.5px}}
 </style></head><body>
 <header><div class="in"><a class="name" href="./"><img src="img/icon.png" alt="">4児パパゆるFIRE研究所</a><a href="./">ホームに戻る</a></div></header><main>
-<section class="top"><div class="in"><h1><span>5本勝負</span><span>日記</span></h1><p class="day"><b id="dn"></b><span id="dd"></span></p>
+<section class="top"><div class="in"><h1><span>5本勝負</span><span>日記</span></h1><div class="rule"><p><b>5つの銘柄を、<wbr>同じタイミングで、<wbr>同じ金額ずつ買いました。</b></p><p>2026年の5月から11月まで、少しずつ積み立てて、1つの銘柄に約10万円ずつ。今は買い足さずに、どう成長していくかを日記につけています。</p><p class="q">どの銘柄が、一番成長すると思いますか？<br>あなたの推しは、今、何位でしょう。</p></div><p class="day"><b id="dn"></b><span id="dd"></span></p>
 <div class="tk top_" id="tk"></div></div></section>
 <section class="band"><div class="in"><h2 id="h1_">今日の順位</h2><div class="sum" id="sum"></div><ol class="rk" id="rk"></ol></div></section>
 <section class="band alt"><div class="in"><h2><span>1日目からの</span><span>ふえ方くらべ</span></h2><p class="lead">入れた金額に対して、何％ふえたか、へったか。グラフにさわると、その日の数字が出ます。</p><div class="key" id="key"></div><div class="gr" id="gr"></div><div class="ax" id="ax"></div><p class="tip" id="tip" aria-live="polite"></p></div></section>
 <section class="band"><div class="in"><h2>これまでの順位</h2><p class="lead">ブロック1つで10回です。</p><div class="cn" id="cn"></div></div></section>
 <section class="band alt"><div class="in"><h2 id="h2_">今日の2枚</h2><div class="two" id="pic"></div></div></section>
 <section class="band"><div class="in"><h2>これまでの日記</h2><div class="mo" id="mo"></div><div id="ls"></div></div></section>
-<section class="band alt"><div class="in"><h2>5本勝負って、なに？</h2><p class="lead">5本の投資信託に、同じ金額ずつ入れて、どれが一番ふえるかを毎日くらべる企画です。2026年5月21日に始めて、11月に合計が約50万円になりました。今は積み立てを終えて、ほったらかして見守っています。</p><p class="lead">日記は、4児パパ先生と生徒さん5人の中から、毎回くじ引きで選ばれた人が書きます。2人でおしゃべりする日もあります。相場の言い伝え（アノマリー）の答え合わせも、のせています。言い伝えは、必ず当たるものではありません。生徒さんは、お話の中の人たちです。くわしくは<a href="nakama.html">研究所のなかまたち</a>へ。土日などで値段が動かない日は、お休みすることがあります。</p></div></section>
+<section class="band alt"><div class="in"><h2 id="nani">5本勝負って、なに？</h2><p class="lead">5本の投資信託に、同じ金額ずつ入れて、どれが一番ふえるかを毎日くらべる企画です。2026年5月21日に始めて、11月に合計が約50万円になりました。今は積み立てを終えて、ほったらかして見守っています。</p><p class="lead">日記は、4児パパ先生と生徒さん5人の中から、毎回くじ引きで選ばれた人が書きます。2人でおしゃべりする日もあります。相場の言い伝え（アノマリー）の答え合わせも、のせています。言い伝えは、必ず当たるものではありません。生徒さんは、お話の中の人たちです。くわしくは<a href="nakama.html">研究所のなかまたち</a>へ。土日などで値段が動かない日は、お休みすることがあります。</p></div></section>
 </main>
 
 <section class="band go"><div class="in"><h2><span>自分の数字でも、</span><span>計算してみる</span></h2><a href="sim.html">投資シミュレーションへ</a></div></section>
